@@ -1,21 +1,1775 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi" class="light">
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="./quochuy.svg" />
+  <link rel="icon" type="image/svg+xml" href="quochuy.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bộ Nội Vụ</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap"
-    rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-    rel="stylesheet" />
+  <title>Bộ Nội Vụ - Chuyển Đổi Số & Trí Tuệ Nhân Tạo</title>
+  <meta name="description" content="Bộ Nội Vụ & Hệ thống Trợ lý ảo thông minh chuyển đổi số toàn diện với AI trong nghiệp vụ quản trị công vụ." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Newsreader:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-primary-container": "#ff9b93",
+            "on-secondary-container": "#745c00",
+            "surface-container-low": "#f2f4f6",
+            "on-error-container": "#93000a",
+            "surface-bright": "#f7f9fb",
+            "tertiary-container": "#95000c",
+            "inverse-surface": "#2d3133",
+            "tertiary-fixed": "#ffdad6",
+            "surface-dim": "#d8dadc",
+            "surface-container": "#eceef0",
+            "on-background": "#191c1e",
+            "primary-container": "#8b1c1c",
+            "tertiary": "#6a0006",
+            "secondary-fixed": "#ffe088",
+            "outline": "#8c716e",
+            "on-surface-variant": "#58413f",
+            "surface-variant": "#e0e3e5",
+            "on-tertiary-container": "#ff9c91",
+            "surface-tint": "#ab3430",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb4ab",
+            "secondary": "#735c00",
+            "on-primary": "#ffffff",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#e9c349",
+            "on-tertiary-fixed-variant": "#93000b",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#410003",
+            "primary-fixed-dim": "#ffb3ac",
+            "surface-container-lowest": "#ffffff",
+            "secondary-container": "#fed65b",
+            "primary-fixed": "#ffdad6",
+            "surface": "#f7f9fb",
+            "outline-variant": "#dfbfbc",
+            "on-secondary-fixed-variant": "#574500",
+            "surface-container-highest": "#e0e3e5",
+            "error": "#ba1a1a",
+            "surface-container-high": "#e6e8ea",
+            "on-secondary-fixed": "#241a00",
+            "inverse-on-surface": "#eff1f3",
+            "on-surface": "#191c1e",
+            "inverse-primary": "#ffb3ac",
+            "primary": "#6a0008",
+            "background": "#f7f9fb",
+            "on-primary-fixed-variant": "#8a1b1b",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#410002"
+          },
+          fontFamily: {
+            "headline": ["Newsreader", "serif"],
+            "body": ["Inter", "sans-serif"],
+            "label": ["Inter", "sans-serif"],
+            "serif": ["Newsreader", "serif"],
+            "sans": ["Inter", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 
-<body>
-  <div id="root"></div>
-  <script type="module" src="./src/main.tsx"></script>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen">
+
+  <!-- ======================================================= -->
+  <!-- VIEW 1: LANDING PAGE                                    -->
+  <!-- ======================================================= -->
+  <div id="landing-view-container" class="flex flex-col min-h-screen bg-surface font-body text-on-surface antialiased">
+    <!-- TopNavBar -->
+    <nav class="bg-[#f7f9fb] dark:bg-slate-950 top-0 z-50 border-b border-[#dfbfbc]/20 shadow-sm sticky">
+      <div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+        <div class="flex items-center gap-3">
+          <img src="quochuy.svg" alt="Quốc Huy" class="h-9 w-auto object-contain" />
+          <a href="#" class="text-xl font-serif font-bold text-[#8b1c1c] dark:text-white uppercase tracking-tighter cursor-pointer">
+            <span data-i18n="branding">BỘ NỘI VỤ</span> <span class="text-stone-400 font-light mx-1">x</span> AILOGY
+          </a>
+        </div>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#home" class="text-sm font-bold text-[#8b1c1c] border-b-2 border-[#d4af37] pb-1 transition-all cursor-pointer" data-i18n="nav.home">Trang chủ</a>
+          <a href="#architecture" class="text-sm font-medium text-[#191c1e] hover:text-[#8b1c1c] transition-all cursor-pointer" data-i18n="nav.architecture">Kiến trúc lõi</a>
+          <a href="#pillars" class="text-sm font-medium text-[#191c1e] hover:text-[#8b1c1c] transition-all cursor-pointer" data-i18n="nav.pillars">Trụ cột</a>
+          <a href="#flow" class="text-sm font-medium text-[#191c1e] hover:text-[#8b1c1c] transition-all cursor-pointer" data-i18n="nav.simulation">Mô phỏng</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <button onclick="window.toggleLanguage()" class="flex items-center gap-1.5 text-stone-600 hover:text-primary transition-colors text-xs font-bold uppercase tracking-wider pr-2">
+            <span class="material-symbols-outlined text-sm">language</span>
+            <span id="lang-toggle-label-landing">ENGLISH</span>
+          </button>
+          <a href="#dashboard" class="bg-[#8b1c1c] text-white px-6 py-2 rounded-sm text-sm font-bold uppercase tracking-widest hover:bg-[#6a0008] transition-all shadow-md">
+            <span data-i18n="nav.enter_dashboard">Vào Dashboard</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content of Landing Page -->
+    <main class="flex-grow">
+      <!-- Hero Section -->
+      <section id="home" class="relative overflow-hidden pt-20 pb-24 px-8 max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-low border-l-4 border-secondary mb-6 shadow-sm">
+            <span class="material-symbols-outlined text-secondary text-sm fill-icon">security</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant" data-i18n="landing.hero_badge">Hệ thống chủ quyền số</span>
+          </div>
+          <h1 class="text-5xl lg:text-6xl font-extrabold text-primary leading-[1.1] mb-8 tracking-tight font-headline" data-i18n="landing.hero_title">
+            Bộ nội vụ và Chuyển đổi số toàn diện với AI trong Nghiệp vụ
+          </h1>
+          <p class="text-xl text-on-surface-variant leading-relaxed mb-10 max-w-xl font-headline italic" data-i18n="landing.hero_subtitle">
+            Giải pháp Trợ lý ảo thông minh được thiết kế chuyên biệt cho cơ quan nhà nước, tối ưu hóa quy trình hành chính và quản trị công vụ với độ bảo mật tuyệt đối.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#ai-copilot" class="bg-primary text-white px-8 py-3.5 rounded-sm font-bold uppercase text-xs tracking-widest hover:bg-primary-container shadow-lg hover:shadow-xl transition-all flex items-center gap-2">
+              <span class="material-symbols-outlined text-sm">smart_toy</span>
+              <span data-i18n="landing.hero_cta_ai">Thử nghiệm Trợ lý thông minh</span>
+            </a>
+            <a href="#dashboard" class="border-2 border-primary text-primary px-8 py-3.5 rounded-sm font-bold uppercase text-xs tracking-widest hover:bg-primary/5 transition-all">
+              <span data-i18n="landing.hero_cta_overview">Xem Tổng quan</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="absolute -top-10 -right-10 w-64 h-64 bg-primary-fixed/30 rounded-full blur-3xl -z-10"></div>
+          <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-secondary-fixed/20 rounded-full blur-3xl -z-10"></div>
+
+          <!-- AI Chat Mockup -->
+          <div class="glass-panel border-t-2 border-primary p-6 rounded-sm shadow-maroon relative bg-white/80 backdrop-blur-md">
+            <div class="flex items-center justify-between border-b border-outline-variant/30 pb-4 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-sm">
+                  <span class="material-symbols-outlined text-white text-xl fill-icon">smart_toy</span>
+                </div>
+                <div>
+                  <h4 class="font-bold text-primary font-headline" data-i18n="landing.assistant_name">Trợ lý Pháp quy AI</h4>
+                  <p class="text-[10px] text-green-600 font-bold uppercase tracking-widest" data-i18n="landing.assistant_status">Đang hoạt động</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+            </div>
+            <div class="space-y-4 mb-6">
+              <div class="flex justify-end">
+                <div class="bg-surface-container-high px-4 py-3 rounded-lg max-w-[80%] text-sm font-medium" data-i18n="landing.chat_query">
+                  Tổng hợp các điểm mới của Nghị định về biên chế công chức vừa ban hành?
+                </div>
+              </div>
+              <div class="flex justify-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center shrink-0 shadow-sm">
+                  <span class="material-symbols-outlined text-white text-xs">auto_awesome</span>
+                </div>
+                <div class="bg-white border-l-2 border-secondary p-4 rounded-lg shadow-sm text-sm leading-relaxed">
+                  <p class="font-bold mb-2 text-primary" data-i18n="landing.chat_response_title">Dựa trên cơ sở dữ liệu pháp luật:</p>
+                  <ul class="list-disc ml-4 space-y-1 text-on-surface-variant">
+                    <li>Thay đổi định mức biên chế tối thiểu...</li>
+                    <li>Phân cấp thẩm quyền quyết định cho địa phương...</li>
+                    <li>Cơ chế thu hút nhân tài đặc thù...</li>
+                  </ul>
+                  <div class="mt-3 pt-3 border-t border-outline-variant/20 flex gap-2">
+                    <span class="px-2 py-1 bg-primary/5 text-[10px] text-primary font-bold rounded">#Nghidinh123</span>
+                    <span class="px-2 py-1 bg-primary/5 text-[10px] text-primary font-bold rounded">#BienChe2024</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-surface-container p-3 rounded-sm flex items-center gap-3">
+              <input id="hero-chat-input" class="bg-transparent border-none focus:ring-0 text-sm flex-grow outline-none" placeholder="Hỏi về văn bản, chính sách..." data-i18n-placeholder="landing.chat_placeholder" type="text" />
+              <button onclick="document.getElementById('hero-chat-input').value = '';" class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform">send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architecture Pillars -->
+      <section id="architecture" class="bg-surface-container-low py-24 px-8">
+        <div class="max-w-screen-2xl mx-auto">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-primary mb-4 italic font-headline" data-i18n="landing.architecture_title">Kiến Trúc Lõi Đa Lớp</h2>
+            <div class="w-24 h-1 bg-secondary mx-auto"></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-white p-8 border-t-2 border-primary shadow-maroon relative group hover:scale-[1.02] transition-all">
+              <div class="w-12 h-12 rounded-sm bg-primary/5 flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-2xl">dns</span>
+              </div>
+              <h3 class="text-xl font-bold text-primary mb-3 font-headline" data-i18n="landing.arch_llm_title">LLM Nội bộ (On-Premise)</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed" data-i18n="landing.arch_llm_desc">Mô hình ngôn ngữ lớn được triển khai tại chỗ, đảm bảo dữ liệu không bao giờ rời khỏi hạ tầng của Bộ.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white p-8 border-t-2 border-primary shadow-maroon relative group hover:scale-[1.02] transition-all">
+              <div class="w-12 h-12 rounded-sm bg-primary/5 flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-2xl">database</span>
+              </div>
+              <h3 class="text-xl font-bold text-primary mb-3 font-headline" data-i18n="landing.arch_rag_title">Công nghệ RAG</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed" data-i18n="landing.arch_rag_desc">Truy xuất thông tin tăng cường (RAG) giúp AI trả lời chính xác tuyệt đối dựa trên kho văn bản lưu trữ.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white p-8 border-t-2 border-primary shadow-maroon relative group hover:scale-[1.02] transition-all">
+              <div class="w-12 h-12 rounded-sm bg-primary/5 flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-2xl">verified_user</span>
+              </div>
+              <h3 class="text-xl font-bold text-primary mb-3 font-headline" data-i18n="landing.arch_zt_title">AI Tin cậy tuyệt đối</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed" data-i18n="landing.arch_zt_desc">Mọi truy vấn và phản hồi đều được xác thực và mã hóa đa lớp, tuân thủ tiêu chuẩn an ninh quốc gia.</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-white p-8 border-t-2 border-primary shadow-maroon relative group hover:scale-[1.02] transition-all">
+              <div class="w-12 h-12 rounded-sm bg-primary/5 flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-2xl">translate</span>
+              </div>
+              <h3 class="text-xl font-bold text-primary mb-3 font-headline" data-i18n="landing.arch_vn_title">Tiếng Việt Bản ngữ</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed" data-i18n="landing.arch_vn_desc">Tối ưu hóa sâu cho tiếng Việt hành chính công, hiểu rõ ngữ cảnh pháp lý và thuật ngữ chuyên ngành.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Strategic Pillars (Bento Grid) -->
+      <section id="pillars" class="py-24 px-8 max-w-screen-2xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+          <div class="max-w-2xl">
+            <h2 class="text-4xl font-bold text-primary mb-4 tracking-tight font-headline" data-i18n="landing.pillars_title">6 Trụ Cột Chiến Lược</h2>
+            <p class="text-lg text-on-surface-variant italic font-headline" data-i18n="landing.pillars_subtitle">Định hình tương lai quản trị hành chính bằng trí tuệ nhân tạo.</p>
+          </div>
+          <div class="flex gap-2">
+            <div class="w-3 h-3 bg-secondary rounded-full"></div>
+            <div class="w-3 h-3 bg-primary/20 rounded-full"></div>
+            <div class="w-3 h-3 bg-primary/20 rounded-full"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-6 auto-rows-[240px]">
+          <!-- Pillar 1 -->
+          <div class="md:col-span-3 lg:col-span-4 bg-primary text-white p-8 rounded-sm flex flex-col justify-between shadow-maroon relative group overflow-hidden">
+            <div class="flex justify-between items-start">
+              <span class="material-symbols-outlined text-4xl opacity-80 group-hover:scale-110 transition-transform">groups</span>
+              <span class="material-symbols-outlined opacity-40 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold font-headline mb-2" data-i18n="landing.pillar_hr">Quản trị Nhân lực</h3>
+              <p class="text-sm opacity-80 leading-relaxed font-light" data-i18n="landing.pillar_hr_desc">Phân tích hồ sơ, đánh giá hiệu suất và dự báo nhu cầu biên chế thông minh.</p>
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="md:col-span-3 lg:col-span-4 bg-secondary text-white p-8 rounded-sm flex flex-col justify-between shadow-maroon relative group overflow-hidden">
+            <div class="flex justify-between items-start">
+              <span class="material-symbols-outlined text-4xl opacity-80 group-hover:scale-110 transition-transform">dynamic_form</span>
+              <span class="material-symbols-outlined opacity-40 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold font-headline mb-2" data-i18n="landing.pillar_reform">Cải cách Hành chính</h3>
+              <p class="text-sm opacity-80 leading-relaxed font-light" data-i18n="landing.pillar_reform_desc">Tự động hóa các thủ tục phức tạp và tối ưu hóa quy trình dịch vụ công.</p>
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="md:col-span-3 lg:col-span-4 bg-surface-container-high border-t-4 border-primary text-primary p-8 rounded-sm flex flex-col justify-between shadow-maroon relative group overflow-hidden">
+            <div class="flex justify-between items-start">
+              <span class="material-symbols-outlined text-4xl opacity-80 group-hover:scale-110 transition-transform">archive</span>
+              <span class="material-symbols-outlined opacity-40 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold font-headline mb-2" data-i18n="landing.pillar_archive">Lưu trữ Số</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed font-light" data-i18n="landing.pillar_archive_desc">Số hóa và tra cứu văn bản lịch sử bằng ngôn ngữ tự nhiên.</p>
+            </div>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="md:col-span-3 lg:col-span-3 bg-white shadow-maroon text-primary p-8 rounded-sm flex flex-col justify-between relative group overflow-hidden">
+            <div class="flex justify-between items-start">
+              <span class="material-symbols-outlined text-4xl opacity-80 group-hover:scale-110 transition-transform">analytics</span>
+              <span class="material-symbols-outlined opacity-40 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold font-headline mb-2" data-i18n="landing.pillar_data">Dữ liệu Lớn</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed font-light" data-i18n="landing.pillar_data_desc">Kết nối và khai phá kho dữ liệu nội vụ quốc gia.</p>
+            </div>
+          </div>
+
+          <!-- Pillar 5 -->
+          <div class="md:col-span-3 lg:col-span-6 bg-white shadow-maroon border-l-4 border-secondary text-primary p-8 rounded-sm flex flex-col justify-between relative group overflow-hidden">
+            <div class="flex justify-between items-start">
+              <span class="material-symbols-outlined text-4xl opacity-80 text-secondary group-hover:scale-110 transition-transform">school</span>
+              <span class="material-symbols-outlined opacity-40 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold font-headline mb-2" data-i18n="landing.pillar_training">Đào tạo & Bồi dưỡng</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed font-light" data-i18n="landing.pillar_training_desc">Lộ trình học tập cá nhân hóa cho cán bộ, công chức dựa trên khung năng lực AI.</p>
+            </div>
+          </div>
+
+          <!-- Pillar 6 -->
+          <div class="md:col-span-3 lg:col-span-3 bg-primary-container text-white p-8 rounded-sm flex flex-col justify-between shadow-maroon relative group overflow-hidden">
+            <div class="flex justify-between items-start">
+              <span class="material-symbols-outlined text-4xl opacity-80 group-hover:scale-110 transition-transform">balance</span>
+              <span class="material-symbols-outlined opacity-40 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold font-headline mb-2" data-i18n="landing.pillar_ethics">Đạo đức & Trách nhiệm</h3>
+              <p class="text-sm opacity-80 leading-relaxed font-light" data-i18n="landing.pillar_ethics_desc">Đảm bảo AI hoạt động công tâm, minh bạch và tuân thủ pháp luật.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Case Study / Flow Section -->
+      <section id="flow" class="bg-surface-container-low py-24 px-8">
+        <div class="max-w-screen-2xl mx-auto">
+          <div class="text-center mb-16">
+            <span class="text-xs font-bold uppercase tracking-widest text-secondary block mb-2" data-i18n="landing.case_study_badge">Quy trình Thi đua Khen thưởng</span>
+            <h2 class="text-4xl font-bold text-primary font-headline" data-i18n="landing.case_study_title">Sự Kết Hợp Giữa Con Người & AI</h2>
+            <div class="w-24 h-1 bg-secondary mx-auto mt-4"></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <!-- Step 1 -->
+            <div class="bg-white p-6 rounded-sm shadow-sm border-t-2 border-slate-300">
+              <div class="text-2xl font-bold font-headline text-secondary mb-2">01</div>
+              <h4 class="font-bold text-base text-primary mb-2" data-i18n="landing.step1_title">Tiếp nhận hồ sơ</h4>
+              <p class="text-xs text-on-surface-variant leading-relaxed" data-i18n="landing.step1_desc">Hệ thống nhận hồ sơ khen thưởng từ các đơn vị gửi về.</p>
+            </div>
+            <!-- Step 2 -->
+            <div class="bg-white p-6 rounded-sm shadow-sm border-t-2 border-slate-300">
+              <div class="text-2xl font-bold font-headline text-secondary mb-2">02</div>
+              <h4 class="font-bold text-base text-primary mb-2" data-i18n="landing.step2_title">Kiểm tra hợp lệ</h4>
+              <p class="text-xs text-on-surface-variant leading-relaxed" data-i18n="landing.step2_desc">Rà soát tính đầy đủ của các thành phần hồ sơ theo quy định.</p>
+            </div>
+            <!-- Step 3 (AI Highlight) -->
+            <div class="bg-primary text-white p-6 rounded-sm shadow-lg border-t-2 border-secondary relative overflow-hidden transform md:-translate-y-2">
+              <div class="text-2xl font-bold font-headline text-secondary-container mb-2">03 ★</div>
+              <h4 class="font-bold text-base text-white mb-2" data-i18n="landing.step3_title">Thẩm định AI</h4>
+              <p class="text-xs text-white/85 leading-relaxed font-light" data-i18n="landing.step3_desc">AI tự động đối soát thành tích với kho dữ liệu lịch sử, phát hiện sai sót và đề xuất mức khen thưởng phù hợp trong 30 giây.</p>
+            </div>
+            <!-- Step 4 -->
+            <div class="bg-white p-6 rounded-sm shadow-sm border-t-2 border-slate-300">
+              <div class="text-2xl font-bold font-headline text-secondary mb-2">04</div>
+              <h4 class="font-bold text-base text-primary mb-2" data-i18n="landing.step4_title">Hiệp y ý kiến</h4>
+              <p class="text-xs text-on-surface-variant leading-relaxed" data-i18n="landing.step4_desc">Lấy ý kiến từ các đơn vị liên quan thông qua nền tảng số.</p>
+            </div>
+            <!-- Step 5 -->
+            <div class="bg-white p-6 rounded-sm shadow-sm border-t-2 border-slate-300">
+              <div class="text-2xl font-bold font-headline text-secondary mb-2">05</div>
+              <h4 class="font-bold text-base text-primary mb-2" data-i18n="landing.step5_title">Trình quyết định</h4>
+              <p class="text-xs text-on-surface-variant leading-relaxed" data-i18n="landing.step5_desc">Tổng hợp hồ sơ hoàn chỉnh trình Lãnh đạo phê duyệt chính thức.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modules Gateway Section -->
+      <section class="py-20 px-8 max-w-screen-2xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-primary font-headline">Truy Cập Nhanh Các Phân Hệ Nghiệp Vụ</h2>
+          <p class="text-sm text-stone-500 mt-2">Chọn phân hệ làm việc chuyên môn để bắt đầu tác nghiệp</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <a href="#dashboard" class="p-6 bg-white border border-stone-200 shadow-sm hover:shadow-lg hover:border-primary transition-all text-center rounded-sm group">
+            <span class="material-symbols-outlined text-4xl text-primary mb-3 group-hover:scale-110 transition-transform">account_circle</span>
+            <h4 class="font-bold text-sm text-on-surface" data-i18n="nav.dashboard">Tổng quan</h4>
+          </a>
+          <a href="#ai-copilot" class="p-6 bg-white border border-stone-200 shadow-sm hover:shadow-lg hover:border-primary transition-all text-center rounded-sm group">
+            <span class="material-symbols-outlined text-4xl text-primary mb-3 group-hover:scale-110 transition-transform">smart_toy</span>
+            <h4 class="font-bold text-sm text-on-surface" data-i18n="nav.ai_copilot">Trợ lý thông minh</h4>
+          </a>
+          <a href="#ocr-intake" class="p-6 bg-white border border-stone-200 shadow-sm hover:shadow-lg hover:border-primary transition-all text-center rounded-sm group">
+            <span class="material-symbols-outlined text-4xl text-primary mb-3 group-hover:scale-110 transition-transform">description</span>
+            <h4 class="font-bold text-sm text-on-surface" data-i18n="nav.ocr_intake">Tiếp nhận OCR</h4>
+          </a>
+          <a href="#appraisal-board" class="p-6 bg-white border border-stone-200 shadow-sm hover:shadow-lg hover:border-primary transition-all text-center rounded-sm group">
+            <span class="material-symbols-outlined text-4xl text-primary mb-3 group-hover:scale-110 transition-transform">gavel</span>
+            <h4 class="font-bold text-sm text-on-surface" data-i18n="nav.appraisal_board">Hội đồng Thẩm định</h4>
+          </a>
+          <a href="#policy-simulation" class="p-6 bg-white border border-stone-200 shadow-sm hover:shadow-lg hover:border-primary transition-all text-center rounded-sm group">
+            <span class="material-symbols-outlined text-4xl text-primary mb-3 group-hover:scale-110 transition-transform">analytics</span>
+            <h4 class="font-bold text-sm text-on-surface" data-i18n="nav.policy_simulation">Mô phỏng Chính sách</h4>
+          </a>
+          <a href="#semantic-search" class="p-6 bg-white border border-stone-200 shadow-sm hover:shadow-lg hover:border-primary transition-all text-center rounded-sm group">
+            <span class="material-symbols-outlined text-4xl text-primary mb-3 group-hover:scale-110 transition-transform">manage_search</span>
+            <h4 class="font-bold text-sm text-on-surface" data-i18n="nav.semantic_search">Tra cứu Ngữ nghĩa</h4>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Landing Footer -->
+    <footer class="bg-primary text-white py-16 px-8 border-t border-secondary/20">
+      <div class="max-w-screen-2xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="col-span-1 md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="quochuy.svg" alt="Quốc Huy" class="h-10 w-auto object-contain" />
+            <h3 class="text-2xl font-serif font-bold tracking-tight" data-i18n="branding">BỘ NỘI VỤ</h3>
+          </div>
+          <p class="text-sm text-white/70 max-w-md leading-relaxed font-light mb-6" data-i18n="footer.center">
+            Trung tâm Chuyển đổi số - Đơn vị tiên phong ứng dụng trí tuệ nhân tạo trong hiện đại hóa hành chính quốc gia.
+          </p>
+          <div class="text-xs text-white/50 space-y-1">
+            <p data-i18n="footer.address">Số 8 phố Tôn Thất Thuyết, quận Nam Từ Liêm, Hà Nội</p>
+            <p>Điện thoại: 024.62820416 • Email: vanphong@moha.gov.vn</p>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-widest text-secondary mb-4" data-i18n="footer.links">Liên kết</h4>
+          <ul class="space-y-2 text-sm text-white/70">
+            <li><a href="#home" class="hover:text-white transition-colors" data-i18n="nav.home">Trang chủ</a></li>
+            <li><a href="#architecture" class="hover:text-white transition-colors" data-i18n="nav.architecture">Kiến trúc lõi</a></li>
+            <li><a href="#pillars" class="hover:text-white transition-colors" data-i18n="nav.pillars">Trụ cột</a></li>
+            <li><a href="#flow" class="hover:text-white transition-colors" data-i18n="nav.simulation">Mô phỏng</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-widest text-secondary mb-4" data-i18n="footer.contact_info">Thông tin</h4>
+          <ul class="space-y-2 text-sm text-white/70">
+            <li><a href="#" class="hover:text-white transition-colors" data-i18n="footer.privacy">Chính sách bảo mật</a></li>
+            <li><a href="#" class="hover:text-white transition-colors" data-i18n="footer.terms">Điều khoản sử dụng</a></li>
+            <li><a href="#" class="hover:text-white transition-colors" data-i18n="footer.contact">Liên hệ công tác</a></li>
+            <li><a href="#" class="hover:text-white transition-colors" data-i18n="footer.sitemap">Sơ đồ trang</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="max-w-screen-2xl mx-auto mt-12 pt-8 border-t border-white/10 text-xs text-white/40 text-center" data-i18n="footer.copyright">
+        © 2026 Bộ Nội vụ - Cộng hòa Xã hội Chủ nghĩa Việt Nam. Tất cả quyền được bảo lưu.
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- ======================================================= -->
+  <!-- VIEW 2: APPLICATION LAYOUT (DASHBOARD & ALL MODULES)    -->
+  <!-- ======================================================= -->
+  <div id="app-layout-container" class="hidden flex bg-surface font-body text-on-surface antialiased min-h-screen">
+
+    <!-- Navigation Drawer (Sidebar) -->
+    <aside id="app-sidebar" class="fixed left-0 top-0 h-full flex flex-col z-40 bg-white dark:bg-slate-900 border-r border-[#dfbfbc]/20 shadow-[0_10px_30px_rgba(138,27,27,0.06)] pt-8 transition-all duration-300 ease-in-out w-80 translate-x-0">
+      <div class="p-8 whitespace-nowrap overflow-hidden">
+        <a href="#landing" class="hover:opacity-80 transition-opacity block">
+          <div class="flex items-center gap-3 mb-2">
+            <img src="quochuy.svg" alt="Quốc Huy" class="h-8 w-auto object-contain" />
+            <h1 class="text-xl font-serif font-bold text-[#8B1C1C] dark:text-[#DC2626] tracking-tighter">
+              <span data-i18n="branding">BỘ NỘI VỤ</span> <span class="text-stone-400 font-light mx-1">x</span> AILOGY
+            </h1>
+          </div>
+          <p class="text-[10px] text-stone-400 uppercase tracking-widest font-bold">Hệ Thống Nghiệp Vụ Công Vụ</p>
+        </a>
+      </div>
+
+      <nav class="mt-2 flex flex-col w-full flex-grow overflow-y-auto">
+        <a href="#dashboard" class="sidebar-nav-link flex items-center gap-4 px-8 py-4 font-sans text-sm font-medium tracking-wide transition-all duration-200 text-slate-600 dark:text-slate-400 hover:bg-[#f2f4f6]">
+          <span class="material-symbols-outlined fill-icon">account_circle</span>
+          <span data-i18n="nav.dashboard">Tổng quan</span>
+        </a>
+        <a href="#ai-copilot" class="sidebar-nav-link flex items-center gap-4 px-8 py-4 font-sans text-sm font-medium tracking-wide transition-all duration-200 text-slate-600 dark:text-slate-400 hover:bg-[#f2f4f6]">
+          <span class="material-symbols-outlined">smart_toy</span>
+          <span data-i18n="nav.ai_copilot">Trợ lý thông minh</span>
+        </a>
+        <a href="#ocr-intake" class="sidebar-nav-link flex items-center gap-4 px-8 py-4 font-sans text-sm font-medium tracking-wide transition-all duration-200 text-slate-600 dark:text-slate-400 hover:bg-[#f2f4f6]">
+          <span class="material-symbols-outlined">description</span>
+          <span data-i18n="nav.ocr_intake">Tiếp nhận OCR</span>
+        </a>
+        <a href="#appraisal-board" class="sidebar-nav-link flex items-center gap-4 px-8 py-4 font-sans text-sm font-medium tracking-wide transition-all duration-200 text-slate-600 dark:text-slate-400 hover:bg-[#f2f4f6]">
+          <span class="material-symbols-outlined">gavel</span>
+          <span data-i18n="nav.appraisal_board">Hội đồng Thẩm định</span>
+        </a>
+        <a href="#policy-simulation" class="sidebar-nav-link flex items-center gap-4 px-8 py-4 font-sans text-sm font-medium tracking-wide transition-all duration-200 text-slate-600 dark:text-slate-400 hover:bg-[#f2f4f6]">
+          <span class="material-symbols-outlined">analytics</span>
+          <span data-i18n="nav.policy_simulation">Mô phỏng Chính sách</span>
+        </a>
+        <a href="#semantic-search" class="sidebar-nav-link flex items-center gap-4 px-8 py-4 font-sans text-sm font-medium tracking-wide transition-all duration-200 text-slate-600 dark:text-slate-400 hover:bg-[#f2f4f6]">
+          <span class="material-symbols-outlined">manage_search</span>
+          <span data-i18n="nav.semantic_search">Tra cứu Ngữ nghĩa</span>
+        </a>
+        <div class="my-2 border-t border-stone-100 dark:border-slate-800"></div>
+        <a href="#landing" class="sidebar-nav-link flex items-center gap-4 px-8 py-3.5 font-sans text-sm font-medium text-stone-500 hover:text-primary transition-all">
+          <span class="material-symbols-outlined">arrow_back</span>
+          <span>Về Cổng Thông Tin</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="mt-auto p-4 border-t border-[#dfbfbc]/10 space-y-2 whitespace-nowrap overflow-hidden">
+        <!-- Quick AI Widget -->
+        <a href="#ai-copilot" class="flex items-center gap-3 p-3 rounded-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all">
+          <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white shrink-0 shadow-sm">
+            <span class="material-symbols-outlined text-lg fill-icon">smart_toy</span>
+          </div>
+          <div class="overflow-hidden">
+            <p class="font-bold text-[11px] truncate" data-i18n="copilot.assistant_name">Trợ lý thông minh</p>
+            <p class="text-[9px] opacity-70 truncate"><span data-i18n="dashboard.stats.ai_processed">Đã xử lý</span> 1.2M hồ sơ</p>
+          </div>
+        </a>
+
+        <!-- Profile Widget -->
+        <a href="#profile" class="flex items-center gap-4 px-4 py-3 rounded-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all">
+          <div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/30 shrink-0">
+            <img class="w-full h-full object-cover" alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxS68oEU-vRG1ojy-FupDG5aTT6bOXGWiTgLDNghpnJixXyv88BkHCEPacIAQLxfytzCExmoNXo1b6IvPGVroBD_BWSmPmPHGzbOGF1mCw72tmxBpiCakvpg2M5W0T3JktLSQ2MKfVjrLyRZkBohVGqhCLROyZ7yYzniT6M06IQ5vZQ5gD5ybMUBt_dW9YXhnJUK627sNK8c-4EBJzj1JkA_ht8dpSVcPVRdOzdUGcyBbjsvB8UEusLLylmZnMprq-nppoCV1r5uKb" />
+          </div>
+          <div class="overflow-hidden">
+            <p class="text-xs font-bold text-primary truncate" data-i18n="profile.title">Hồ sơ Công chức</p>
+            <p class="text-[10px] text-slate-500 uppercase tracking-tighter truncate" data-i18n="profile.name">Nguyễn Thành Trung</p>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Top App Bar -->
+    <header id="app-header" class="fixed top-0 right-0 h-16 flex items-center justify-between px-8 z-50 bg-[#f7f9fb] dark:bg-slate-900/85 backdrop-blur-md border-b border-[#dfbfbc]/20 transition-all duration-300 ease-in-out left-80">
+      <div class="flex items-center gap-4">
+        <button onclick="window.toggleSidebar()" class="text-[#8B1C1C] dark:text-[#DC2626] hover:scale-95 duration-150 flex items-center justify-center p-2 rounded-full hover:bg-stone-100 dark:hover:bg-slate-800 transition-colors" title="Toggle Menu">
+          <span id="sidebar-toggle-icon" class="material-symbols-outlined">menu_open</span>
+        </button>
+        <h1 id="app-page-title" class="font-serif font-bold tracking-tight text-[#191c1e] dark:text-slate-100 text-xl">
+          Tổng quan
+        </h1>
+      </div>
+      <div class="flex items-center gap-6">
+        <button onclick="window.toggleLanguage()" class="flex items-center gap-2 text-stone-500 hover:text-primary transition-colors pr-4 border-r border-stone-200">
+          <span class="material-symbols-outlined text-sm">language</span>
+          <span id="lang-toggle-label" class="text-[10px] font-sans font-bold tracking-widest uppercase">English</span>
+        </button>
+
+        <div class="flex items-center gap-4">
+          <a href="#semantic-search" title="Tra cứu" class="material-symbols-outlined text-stone-400 hover:text-primary transition-colors cursor-pointer">search</a>
+          <span class="material-symbols-outlined text-stone-400 hover:text-primary transition-colors cursor-pointer" title="Thông báo">notifications</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area with Dynamic Views -->
+    <div id="app-main-content" class="flex-1 pt-[64px] min-h-screen transition-all duration-300 ease-in-out ml-80">
+
+      <!-- ===================================== -->
+      <!-- PAGE: DASHBOARD                       -->
+      <!-- ===================================== -->
+      <div id="page-dashboard" class="hidden">
+        <main class="px-12 pb-12 pt-12 min-h-full">
+          <!-- Stats Bento Grid -->
+          <div class="grid grid-cols-12 gap-6 mb-8">
+            <!-- Card 1 -->
+            <div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-6 shadow-[0_10px_30px_rgba(138,27,27,0.06)] border-t-2 border-primary relative overflow-hidden group">
+              <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <span class="material-symbols-outlined text-6xl">auto_awesome</span>
+              </div>
+              <p class="text-xs font-sans font-bold uppercase tracking-widest text-on-surface-variant mb-4" data-i18n="dashboard.stats.ai_processed">Số hồ sơ xử lý bằng AI hôm nay</p>
+              <div class="flex items-end gap-3">
+                <span class="text-5xl font-headline font-bold text-primary">12,482</span>
+                <span class="text-secondary font-bold text-sm mb-1 flex items-center">
+                  <span class="material-symbols-outlined text-sm">trending_up</span> 14%
+                </span>
+              </div>
+              <div class="mt-4 w-full bg-surface-container h-1 rounded-full">
+                <div class="bg-primary h-full w-3/4 rounded-full"></div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-6 shadow-[0_10px_30px_rgba(138,27,27,0.06)] border-t-2 border-secondary relative overflow-hidden group">
+              <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <span class="material-symbols-outlined text-6xl">verified_user</span>
+              </div>
+              <p class="text-xs font-sans font-bold uppercase tracking-widest text-on-surface-variant mb-4" data-i18n="dashboard.stats.valid_rate">Tỷ lệ hồ sơ hợp lệ</p>
+              <div class="flex items-end gap-3">
+                <span class="text-5xl font-headline font-bold text-secondary">98.2<span className="text-2xl">%</span></span>
+                <span class="text-stone-400 font-medium text-sm mb-1" data-i18n="dashboard.stats.stability">Chỉ số ổn định</span>
+              </div>
+              <p class="mt-4 text-xs text-on-surface-variant leading-relaxed" data-i18n="dashboard.stats.ocr_matched">Đã đối soát với 12 nguồn dữ liệu quốc gia thông qua OCR Intake.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-6 shadow-[0_10px_30px_rgba(138,27,27,0.06)] border-t-2 border-error relative overflow-hidden group">
+              <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <span class="material-symbols-outlined text-6xl text-error">priority_high</span>
+              </div>
+              <p class="text-xs font-sans font-bold uppercase tracking-widest text-on-surface-variant mb-4" data-i18n="dashboard.stats.overdue">Cảnh báo quá hạn</p>
+              <div class="flex items-end gap-3">
+                <span class="text-5xl font-headline font-bold text-error">07</span>
+                <span class="text-error font-bold text-sm mb-1 flex items-center">
+                  <span class="material-symbols-outlined text-sm">warning</span> <span data-i18n="dashboard.stats.critical">Nghiêm trọng</span>
+                </span>
+              </div>
+              <div class="mt-4 flex gap-2">
+                <a href="#ocr-intake" class="text-[10px] bg-error-container text-on-error-container px-2.5 py-1 font-bold uppercase tracking-tighter hover:opacity-90 transition-opacity" data-i18n="dashboard.stats.view_now">Xem ngay</a>
+                <button onclick="this.parentElement.parentElement.classList.add('opacity-50')" class="text-[10px] border border-outline-variant text-on-surface-variant px-2.5 py-1 font-bold uppercase tracking-tighter hover:bg-stone-50" data-i18n="dashboard.stats.dismiss">Bỏ qua</button>
+              </div>
+            </div>
+
+            <!-- Main Chart Area: SIPAS Realtime -->
+            <div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-8 shadow-[0_10px_30px_rgba(138,27,27,0.06)]">
+              <div class="flex justify-between items-start mb-10">
+                <div>
+                  <h3 class="text-2xl font-headline font-bold text-primary" data-i18n="dashboard.charts.sipas_title">Chỉ số hài lòng SIPAS realtime</h3>
+                  <p class="font-headline serif-italic text-on-surface-variant" data-i18n="dashboard.charts.sipas_subtitle">Thống kê mức độ hài lòng của người dân trên nền tảng số.</p>
+                </div>
+                <div class="flex gap-2">
+                  <span class="inline-flex items-center px-3 py-1 bg-surface-container text-xs font-bold rounded-sm cursor-pointer" data-i18n="dashboard.charts.filter_24h">24G</span>
+                  <span class="inline-flex items-center px-3 py-1 text-xs font-medium text-stone-400 hover:text-stone-700 cursor-pointer" data-i18n="dashboard.charts.filter_7d">7N</span>
+                  <span class="inline-flex items-center px-3 py-1 text-xs font-medium text-stone-400 hover:text-stone-700 cursor-pointer" data-i18n="dashboard.charts.filter_30d">30N</span>
+                </div>
+              </div>
+              <div class="h-64 relative flex items-end justify-between gap-1 border-b border-outline-variant/30 pb-2">
+                <div class="absolute inset-0 flex flex-col justify-between py-2 text-[10px] text-stone-300 pointer-events-none">
+                  <div class="border-t border-stone-100 w-full flex justify-end">100%</div>
+                  <div class="border-t border-stone-100 w-full flex justify-end">75%</div>
+                  <div class="border-t border-stone-100 w-full flex justify-end">50%</div>
+                  <div class="border-t border-stone-100 w-full flex justify-end">25%</div>
+                </div>
+                <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 800 200">
+                  <path d="M0 180 Q 50 160, 100 170 T 200 120 T 300 140 T 400 80 T 500 100 T 600 60 T 700 75 T 800 40" fill="none" stroke="#D4AF37" strokeLinecap="round" strokeWidth="3"></path>
+                  <circle cx="800" cy="40" fill="#D4AF37" r="4"></circle>
+                </svg>
+                <div class="absolute left-3/4 bottom-1/2 -translate-y-12 translate-x-12 z-10">
+                  <div class="bg-primary text-white p-2 rounded-sm shadow-xl text-center">
+                    <p class="text-[10px] opacity-70" data-i18n="dashboard.charts.current">Hiện tại</p>
+                    <p class="text-sm font-bold">94.8%</p>
+                  </div>
+                  <div class="w-px h-16 bg-primary mx-auto"></div>
+                </div>
+              </div>
+              <div class="mt-6 flex justify-between text-[10px] font-sans font-bold text-stone-400 uppercase tracking-widest">
+                <span>08:00</span>
+                <span>10:00</span>
+                <span>12:00</span>
+                <span>14:00</span>
+                <span>16:00</span>
+                <span>18:00</span>
+                <span>20:00</span>
+              </div>
+            </div>
+
+            <!-- AI Intelligence Logs -->
+            <div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+              <div class="bg-surface-container-high p-6 flex-1 border-l-4 border-primary">
+                <h4 class="text-sm font-sans font-bold uppercase tracking-widest text-primary mb-4 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-lg">bolt</span>
+                  <span data-i18n="dashboard.logs.title">Nhật ký Trợ lý thông minh</span>
+                </h4>
+                <ul class="space-y-4">
+                  <li class="flex gap-3">
+                    <div class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"></div>
+                    <div>
+                      <p class="text-xs font-bold" data-i18n="dashboard.logs.entry1_title">Phát hiện sai sót hồ sơ #4492</p>
+                      <p class="text-[10px] text-on-surface-variant" data-i18n="dashboard.logs.entry1_desc">Phát hiện mâu thuẫn giữa CMND và Hộ khẩu điện tử.</p>
+                    </div>
+                  </li>
+                  <li class="flex gap-3">
+                    <div class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"></div>
+                    <div>
+                      <p class="text-xs font-bold" data-i18n="dashboard.logs.entry2_title">Tự động phân loại 120 hồ sơ</p>
+                      <p class="text-[10px] text-on-surface-variant" data-i18n="dashboard.logs.entry2_desc">Phòng Công chức Viên chức - Sở Nội vụ Hà Nội.</p>
+                    </div>
+                  </li>
+                  <li class="flex gap-3">
+                    <div class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"></div>
+                    <div>
+                      <p class="text-xs font-bold" data-i18n="dashboard.logs.entry3_title">Mô phỏng chính sách mới</p>
+                      <p class="text-[10px] text-on-surface-variant" data-i18n="dashboard.logs.entry3_desc">Dự báo tác động lương cơ sở đến 2.4tr công chức.</p>
+                    </div>
+                  </li>
+                </ul>
+                <a href="#ai-copilot" class="mt-6 w-full text-xs font-bold text-secondary text-left flex items-center gap-2 hover:translate-x-1 transition-transform cursor-pointer">
+                  <span data-i18n="dashboard.logs.view_all">XEM TẤT CẢ NHẬT KÝ</span> <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+              </div>
+              <div class="bg-primary text-white p-6 relative overflow-hidden shadow-md">
+                <div class="relative z-10">
+                  <p class="text-xs font-bold uppercase tracking-widest mb-2 opacity-80" data-i18n="dashboard.infrastructure.status_badge">Trạng thái hạ tầng</p>
+                  <h4 class="text-xl font-headline font-bold mb-4" data-i18n="dashboard.infrastructure.network_title">Mạng lưới Trục liên thông văn bản Quốc gia</h4>
+                  <div class="flex items-center gap-2">
+                    <div class="w-2.5 h-2.5 rounded-full bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.8)]"></div>
+                    <span class="text-sm font-medium" data-i18n="dashboard.infrastructure.network_status">Hoạt động ổn định (99.9%)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Performance Details -->
+          <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 md:col-span-7 bg-surface-container-low p-8 shadow-sm">
+              <h3 class="text-lg font-headline font-bold text-primary mb-6" data-i18n="dashboard.performance.title">Phân tích Hiệu suất Cán bộ</h3>
+              <div class="space-y-6">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-primary">T</div>
+                    <div>
+                      <p class="text-sm font-bold" data-i18n="dashboard.performance.dept_hr">Vụ Tổ chức Cán bộ</p>
+                      <p class="text-[10px] text-on-surface-variant" data-i18n="dashboard.performance.dept_hr_stats">Hoàn thành 142/145 chỉ tiêu tháng</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-sm font-bold text-secondary">97.8%</p>
+                    <p class="text-[10px] text-green-600 font-bold uppercase tracking-tighter" data-i18n="dashboard.performance.status_good">TỐT</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-primary">C</div>
+                    <div>
+                      <p class="text-sm font-bold" data-i18n="dashboard.performance.dept_archive">Cục Văn thư và Lưu trữ</p>
+                      <p class="text-[10px] text-on-surface-variant" data-i18n="dashboard.performance.dept_archive_stats">Đang xử lý tồn đọng hồ sơ giấy</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-sm font-bold text-secondary">82.4%</p>
+                    <p class="text-[10px] text-orange-600 font-bold uppercase tracking-tighter" data-i18n="dashboard.performance.status_attention">CẦN CHÚ Ý</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-span-12 md:col-span-5 bg-gradient-to-br from-primary to-primary-container p-8 text-white flex flex-col justify-between shadow-md relative overflow-hidden">
+              <div>
+                <h4 class="text-2xl font-headline font-bold mb-2" data-i18n="dashboard.report.title">Báo cáo Chiến lược 2024</h4>
+                <p class="text-white/80 text-sm italic font-headline mb-4" data-i18n="dashboard.report.subtitle">Chuyển đổi số toàn diện ngành Nội vụ.</p>
+              </div>
+              <a href="#policy-simulation" class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-secondary-container hover:underline">
+                <span>Xem mô phỏng chính sách</span>
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- ===================================== -->
+      <!-- PAGE: AI COPILOT                      -->
+      <!-- ===================================== -->
+      <div id="page-ai-copilot" class="hidden flex h-[calc(100vh-64px)] overflow-hidden">
+        <!-- Editor Column -->
+        <section class="flex-1 flex flex-col bg-surface border-r border-outline-variant/10">
+          <div class="p-6 bg-surface-container-low flex justify-between items-center shadow-sm">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-primary mb-1 block" data-i18n="copilot.draft_label">Văn bản dự thảo</span>
+              <h3 class="font-headline text-2xl font-bold text-on-surface" data-i18n="copilot.draft_title">Dự thảo Thông tư quy định về chuyển đổi số</h3>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="alert('Đã lưu nháp dự thảo văn bản!');" class="px-4 py-2 text-xs font-bold uppercase tracking-widest border border-secondary text-secondary rounded-sm hover:bg-secondary/5 transition-all" data-i18n="copilot.save_draft">Lưu nháp</button>
+              <button onclick="alert('Xác thực chữ ký số chuyên dùng Ban Cơ yếu Chính phủ thành công!');" class="px-4 py-2 text-xs font-bold uppercase tracking-widest bg-primary text-on-primary rounded-sm shadow-lg hover:opacity-90 transition-all flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">history_edu</span> <span data-i18n="copilot.digital_sign">Ký số</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex-1 overflow-y-auto p-12 bg-white">
+            <div class="max-w-3xl mx-auto editor-paper min-h-full p-8 shadow-sm">
+              <div class="text-center mb-12">
+                <p class="font-bold text-sm uppercase" data-i18n="copilot.rep_vietnam">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
+                <p class="font-bold text-sm border-b-2 border-on-surface w-48 mx-auto pb-1 mb-1" data-i18n="copilot.rep_motto">Độc lập - Tự do - Hạnh phúc</p>
+                <p class="text-sm italic mt-4" data-i18n="copilot.draft_date">Hà Nội, ngày 24 tháng 05 năm 2024</p>
+              </div>
+
+              <div class="space-y-6 text-justify leading-loose font-serif">
+                <h4 class="text-center font-bold text-lg mb-8" data-i18n="copilot.circular">THÔNG TƯ</h4>
+                <p class="serif-italic mb-6" data-i18n="copilot.law_basis">Căn cứ Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015; Căn cứ Nghị định số 34/2016/NĐ-CP ngày 14 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Ban hành văn bản quy phạm pháp luật...</p>
+
+                <div>
+                  <p class="font-bold" data-i18n="copilot.article1_title">Điều 1. Phạm vi điều chỉnh</p>
+                  <p data-i18n="copilot.article1_desc">Thông tư này quy định về lộ trình, tiêu chuẩn kỹ thuật và quy trình thực hiện chuyển đổi số trong các cơ quan nhà nước thuộc phạm vi quản lý của Bộ Nội vụ.</p>
+                </div>
+                <div class="mt-6">
+                  <p class="font-bold" data-i18n="copilot.article2_title">Điều 2. Đối tượng áp dụng</p>
+                  <p data-i18n="copilot.article2_desc">Cán bộ, công chức, viên chức và người lao động làm việc trong hệ thống chính trị Việt Nam tham gia vào quá trình chuyển đổi số.</p>
+                </div>
+
+                <!-- Highlighted Section with Warning -->
+                <div class="relative group">
+                  <div class="absolute -left-4 top-0 bottom-0 w-1 bg-error rounded-full opacity-100"></div>
+                  <div class="bg-error/5 p-4 rounded-sm border-l-2 border-error">
+                    <p class="font-bold text-error" data-i18n="copilot.article3_title">Điều 3. Thẩm quyền của người đứng đầu</p>
+                    <p class="text-on-surface/80" data-i18n="copilot.article3_desc">Người đứng đầu cơ quan có toàn quyền quyết định việc tạm đình chỉ công tác đối với cán bộ dưới quyền mà không cần thông qua hội đồng kỷ luật.</p>
+                    <div class="mt-2 flex items-center gap-2 text-[10px] font-bold text-error uppercase tracking-tighter">
+                      <span class="material-symbols-outlined text-sm">warning</span> <span data-i18n="copilot.alert_conflict">Cảnh báo: Xung đột pháp lý</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <p class="font-bold" data-i18n="copilot.article4_title">Điều 4. Tổ chức thực hiện</p>
+                  <p data-i18n="copilot.article4_desc">Vụ Pháp chế chủ trì, phối hợp với Trung tâm Thông tin và các đơn vị liên quan tổ chức hướng dẫn, theo dõi và kiểm tra việc thực hiện Thông tư này.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Side: AI Copilot Review Panel -->
+        <section class="w-[450px] flex flex-col bg-surface-container-low shadow-[-10px_0_30px_rgba(0,0,0,0.03)] z-10">
+          <div class="p-6 border-b border-outline-variant/20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+                <span class="material-symbols-outlined text-lg fill-icon">smart_toy</span>
+              </div>
+              <div>
+                <h4 class="font-headline font-bold text-primary" data-i18n="copilot.assistant_name">Trợ lý thông minh</h4>
+                <p class="text-[10px] text-stone-500 uppercase font-bold tracking-widest" data-i18n="copilot.status_realtime">Đang rà soát thời gian thực</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-stone-400">tune</span>
+          </div>
+
+          <div class="flex-1 overflow-y-auto p-6 space-y-6">
+            <div class="flex flex-col gap-3">
+              <div class="bg-white p-5 rounded-sm shadow-sm border-l-4 border-error">
+                <div class="flex items-start gap-3 mb-3">
+                  <span class="material-symbols-outlined text-error mt-1">report_problem</span>
+                  <div>
+                    <p class="font-bold text-sm text-error uppercase tracking-tight" data-i18n="copilot.detection_overlap">Phát hiện chồng chéo pháp luật</p>
+                    <p class="text-xs text-stone-500 italic mt-1 font-serif" data-i18n="copilot.overlap_warning">Nội dung tại 'Điều 3' có dấu hiệu chưa tương thích với các quy định hiện hành.</p>
+                  </div>
+                </div>
+                <div class="space-y-4">
+                  <div class="p-3 bg-surface-container-low rounded-sm">
+                    <p class="text-[10px] font-bold text-primary mb-2 uppercase" data-i18n="copilot.compare_label">Văn bản đối chiếu:</p>
+                    <p class="text-sm font-bold text-on-surface">Luật Cán bộ, công chức 2008</p>
+                    <p class="text-xs text-stone-600 mt-1">Điều 81. Tạm đình chỉ công tác đối với cán bộ, công chức quy định trình tự thủ tục và thời hạn nghiêm ngặt về việc thành lập hội đồng xét kỷ luật.</p>
+                  </div>
+                  <div class="text-sm text-on-surface/90 leading-relaxed border-t border-outline-variant/20 pt-4">
+                    Dự thảo đang đề xuất quyền "toàn quyền quyết định không thông qua hội đồng" là <span class="font-bold text-error">vượt quá thẩm quyền</span> được quy định tại Luật mẹ.
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="alert('Đang mở bản đối chiếu so sánh trực tiếp...');" class="flex-1 py-2 text-[10px] font-bold uppercase tracking-widest bg-secondary text-on-secondary rounded-sm hover:opacity-90 transition-all flex items-center justify-center gap-2">
+                      <span class="material-symbols-outlined text-sm">compare</span> <span data-i18n="copilot.compare_original">Xem đối soát bản gốc</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recommendation -->
+              <div class="bg-primary/5 p-4 border-l-2 border-secondary/50 rounded-sm">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="material-symbols-outlined text-secondary text-lg fill-icon">auto_fix_high</span>
+                  <span class="text-xs font-bold text-secondary uppercase tracking-widest" data-i18n="copilot.apply_suggestion">Áp dụng đề xuất</span>
+                </div>
+                <p class="text-sm italic font-serif text-on-surface/80">"Việc tạm đình chỉ công tác được thực hiện theo quy định tại Điều 81 Luật Cán bộ, công chức và các văn bản hướng dẫn thi hành..."</p>
+                <button onclick="alert('Đã áp dụng đề xuất của AI vào Điều 3!');" class="mt-3 text-[10px] font-bold text-primary uppercase underline underline-offset-4 hover:text-secondary transition-colors" data-i18n="copilot.apply_suggestion">Áp dụng đề xuất</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prompt Box -->
+          <div class="p-6 bg-white border-t border-outline-variant/20">
+            <div class="relative">
+              <input id="copilot-input" class="w-full bg-surface-container-high border-none border-b-2 border-outline focus:border-secondary focus:ring-0 text-sm py-3 pl-4 pr-12 transition-all outline-none" placeholder="Yêu cầu AI rà soát thêm..." data-i18n-placeholder="copilot.placeholder" type="text" />
+              <button onclick="document.getElementById('copilot-input').value = ''; alert('AI đang rà soát bổ sung theo yêu cầu...');" class="absolute right-3 top-1/2 -translate-y-1/2 text-primary hover:text-secondary transition-colors">
+                <span class="material-symbols-outlined">send</span>
+              </button>
+            </div>
+            <div class="mt-3 flex gap-4">
+              <button class="flex items-center gap-1 text-[10px] font-bold text-stone-500 hover:text-primary transition-all uppercase tracking-tighter">
+                <span class="material-symbols-outlined text-sm">attach_file</span> <span data-i18n="copilot.attach_appendix">Đính kèm phụ lục</span>
+              </button>
+              <button class="flex items-center gap-1 text-[10px] font-bold text-stone-500 hover:text-primary transition-all uppercase tracking-tighter">
+                <span class="material-symbols-outlined text-sm">g_translate</span> <span data-i18n="copilot.legal_translate">Dịch thuật pháp lý</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================================== -->
+      <!-- PAGE: OCR INTAKE                      -->
+      <!-- ===================================== -->
+      <div id="page-ocr-intake" class="hidden">
+        <main class="px-12 pb-12 pt-12 min-h-full">
+          <div class="max-w-7xl mx-auto space-y-8">
+            <!-- Validation Alert -->
+            <div class="bg-error-container border-l-4 border-error p-6 flex items-start gap-4 shadow-sm">
+              <span class="material-symbols-outlined text-error fill-icon">error</span>
+              <div>
+                <p class="font-bold text-on-error-container text-lg" data-i18n="ocr.invalid_alert">Hồ sơ Không hợp lệ</p>
+                <p class="text-on-error-container/80 font-medium" data-i18n="ocr.alert_desc">Thiếu biên bản hiệp y của cơ quan Thuế trong danh mục hồ sơ đính kèm.</p>
+              </div>
+            </div>
+
+            <!-- Two-Column Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+              <!-- Left Column: Scan Document -->
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-headline text-xl text-primary font-bold" data-i18n="ocr.scan_title">Tài liệu Scan</h4>
+                  <div class="flex gap-2 text-xs font-bold uppercase tracking-tighter text-secondary">
+                    <span class="bg-secondary-container/30 px-2 py-1"><span data-i18n="ocr.page_indicator">Trang</span> 01/04</span>
+                    <span class="bg-secondary-container/30 px-2 py-1"><span data-i18n="ocr.accuracy">Độ chính xác:</span> 98.4%</span>
+                  </div>
+                </div>
+
+                <div class="relative aspect-[3/4] bg-white shadow-[0_20px_50px_rgba(0,0,0,0.05)] overflow-hidden">
+                  <img alt="Scan document" class="w-full h-full object-cover opacity-80 grayscale-[30%] brightness-[1.02]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4sMUi3tjD0RpF3V__pzQ2wApNrgojNNtaWdvT2R9M3nDSkq-ZdpFZ-BGerUZCpKT_Shoj6NCOT4v8DuoZA1ljJ3XIvxVW9NszX2GsbEX6YK_McRR9OK_OGvj39WDX04vXpDhFcg43_BX9uYTUs66jDP1VgHZ_nbGtL5sDFuYKJNgko438OcS_c_M8xuidOTNwqwiaoXNHhECTovYxf6IJRhRQimY1kHgwYMuRnv-XsRHIukmAZ0kqZx12D0vMFVvB9k3NCyq1Rysx" />
+
+                  <!-- Scanning line -->
+                  <div class="scanline"></div>
+
+                  <!-- Highlights -->
+                  <div class="ocr-highlight" style="top: 12%; left: 35%; width: 30%; height: 5%;"></div>
+                  <div class="ocr-highlight" style="top: 25%; left: 15%; width: 70%; height: 3%;"></div>
+                  <div class="ocr-highlight" style="top: 32%; left: 15%; width: 25%; height: 3%;"></div>
+                  <div class="ocr-highlight" style="top: 45%; left: 15%; width: 50%; height: 10%;"></div>
+
+                  <div class="absolute bottom-6 right-6 flex flex-col gap-2">
+                    <button class="w-10 h-10 bg-white/90 backdrop-blur shadow-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+                      <span class="material-symbols-outlined">add</span>
+                    </button>
+                    <button class="w-10 h-10 bg-white/90 backdrop-blur shadow-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+                      <span class="material-symbols-outlined">remove</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Auto-fill Form -->
+              <div class="space-y-6">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-secondary fill-icon">auto_awesome</span>
+                  </div>
+                  <h4 class="font-headline text-xl text-primary font-bold" data-i18n="ocr.extracted_data">Dữ liệu Trích xuất AI</h4>
+                </div>
+
+                <div class="bg-surface-container-low p-8 space-y-8 shadow-sm">
+                  <div class="space-y-6">
+                    <div class="relative">
+                      <label class="block text-[10px] font-bold uppercase tracking-widest text-primary mb-1" data-i18n="ocr.label_name">Họ và Tên Đối tượng</label>
+                      <div class="flex items-center border-b-2 border-outline/30 bg-white/50 px-4 py-3">
+                        <input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body text-lg font-semibold outline-none" readonly type="text" value="Nguyễn Văn Hùng" />
+                        <span class="material-symbols-outlined text-secondary text-sm">verified</span>
+                      </div>
+                      <span class="absolute right-0 -bottom-5 text-[9px] text-secondary italic" data-i18n="ocr.verified_db">Đã xác minh qua CSDL Quốc gia</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6">
+                      <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-primary mb-1" data-i18n="ocr.label_dob">Năm sinh</label>
+                        <div class="flex items-center border-b-2 border-outline/30 bg-white/50 px-4 py-3">
+                          <input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body text-lg font-semibold outline-none" readonly type="text" value="1978" />
+                        </div>
+                      </div>
+                      <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-primary mb-1" data-i18n="ocr.label_gender">Giới tính</label>
+                        <div class="flex items-center border-b-2 border-outline/30 bg-white/50 px-4 py-3">
+                          <input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body text-lg font-semibold outline-none" readonly type="text" value="Nam" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-[10px] font-bold uppercase tracking-widest text-primary mb-1" data-i18n="ocr.label_unit">Đơn vị Công tác</label>
+                      <div class="flex items-center border-b-2 border-outline/30 bg-white/50 px-4 py-3">
+                        <input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body text-lg font-semibold outline-none" readonly type="text" value="Vụ Tổ chức Cán bộ, Bộ Nội vụ" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-[10px] font-bold uppercase tracking-widest text-primary mb-1" data-i18n="ocr.label_summary">Nội dung Tóm tắt AI</label>
+                      <div class="bg-white/50 p-4 border-l-2 border-secondary/50">
+                        <p class="text-sm italic leading-relaxed text-on-surface-variant" data-i18n="ocr.ai_summary_desc">
+                          "Đối tượng có 15 năm kinh nghiệm trong ngành, đạt danh hiệu Chiến sĩ thi đua cấp Bộ 03 năm liên tiếp (2020-2022). Có sáng kiến cải cách hành chính được áp dụng rộng rãi..."
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pt-6 border-t border-outline-variant/30 flex flex-col gap-4">
+                    <button onclick="alert('Đã chấp thuận và chuyển hồ sơ lên Hội đồng Thẩm định!');" class="w-full py-4 bg-primary text-on-primary font-bold uppercase text-xs tracking-[0.2em] shadow-lg hover:shadow-xl transition-all" data-i18n="ocr.approve_transfer">
+                      Chấp thuận & Chuyển Xét duyệt
+                    </button>
+                    <button onclick="alert('Đã gửi thông báo yêu cầu đơn vị bổ sung văn bản!');" class="w-full py-4 border-2 border-error text-error font-bold uppercase text-xs tracking-[0.2em] hover:bg-error/5 transition-all flex items-center justify-center gap-2" data-i18n="ocr.request_info">
+                      <span class="material-symbols-outlined text-sm">reply</span>
+                      Yêu cầu Bổ sung Hồ sơ
+                    </button>
+                  </div>
+                </div>
+
+                <div class="bg-primary-container p-4 flex items-center justify-between text-white shadow-md">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-white/70">psychology</span>
+                    <span class="text-xs font-bold uppercase tracking-widest" data-i18n="ocr.accuracy">Độ chính xác:</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="w-24 h-1.5 bg-white/20 rounded-full overflow-hidden">
+                      <div class="h-full bg-secondary w-[92%]"></div>
+                    </div>
+                    <span class="font-bold text-xs">92%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- History Table -->
+            <section class="mt-12">
+              <div class="flex items-center justify-between mb-6">
+                <h4 class="font-headline text-2xl text-primary font-bold" data-i18n="ocr.history">Lịch sử Tiếp nhận Gần đây</h4>
+                <span class="text-xs font-label uppercase tracking-widest text-stone-500 cursor-pointer" data-i18n="common.view_all">Xem Tất cả</span>
+              </div>
+              <div class="bg-surface-container-lowest overflow-hidden shadow-sm">
+                <table class="w-full text-left">
+                  <thead class="bg-surface-container-low border-b border-secondary">
+                    <tr>
+                      <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-primary" data-i18n="ocr.th_id">Mã Hồ Sơ</th>
+                      <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-primary" data-i18n="ocr.th_name">Tên Đối Tượng</th>
+                      <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-primary" data-i18n="ocr.th_type">Loại Khen Thưởng</th>
+                      <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-primary" data-i18n="ocr.th_date">Ngày Tiếp Nhận</th>
+                      <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-primary text-right" data-i18n="common.status">Trạng thái</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-surface-container-high text-sm">
+                    <tr class="hover:bg-surface-container transition-colors">
+                      <td class="px-6 py-4 font-mono text-xs">#BNV-2024-00124</td>
+                      <td class="px-6 py-4 font-semibold">Trần Thị Mai Anh</td>
+                      <td class="px-6 py-4 text-xs">Bằng khen Chính phủ</td>
+                      <td class="px-6 py-4 text-xs text-stone-500">12/10/2023 - 09:45</td>
+                      <td class="px-6 py-4 text-right">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-green-100 text-green-700" data-i18n="common.success">Thành công</span>
+                      </td>
+                    </tr>
+                    <tr class="bg-surface-container-low/30 hover:bg-surface-container transition-colors">
+                      <td class="px-6 py-4 font-mono text-xs">#BNV-2024-00125</td>
+                      <td class="px-6 py-4 font-semibold">Lê Quốc Tuấn</td>
+                      <td class="px-6 py-4 text-xs">Huân chương Độc lập</td>
+                      <td class="px-6 py-4 text-xs text-stone-500">12/10/2023 - 10:12</td>
+                      <td class="px-6 py-4 text-right">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-yellow-100 text-yellow-700" data-i18n="common.processing">Đang xử lý</span>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-surface-container transition-colors">
+                      <td class="px-6 py-4 font-mono text-xs">#BNV-2024-00126</td>
+                      <td class="px-6 py-4 font-semibold">Nguyễn Văn Hùng</td>
+                      <td class="px-6 py-4 text-xs">Huân chương Lao động</td>
+                      <td class="px-6 py-4 text-xs text-stone-500">12/10/2023 - 11:30</td>
+                      <td class="px-6 py-4 text-right">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-red-100 text-red-700" data-i18n="common.invalid">Không hợp lệ</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+
+      <!-- ===================================== -->
+      <!-- PAGE: APPRAISAL BOARD                 -->
+      <!-- ===================================== -->
+      <div id="page-appraisal-board" class="hidden">
+        <main class="px-12 pb-12 pt-12 min-h-full">
+          <div class="grid grid-cols-12 gap-6 mb-12">
+            <!-- Candidate Profile Quick Card -->
+            <div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-6 relative overflow-hidden shadow-sm">
+              <div class="absolute top-0 left-0 w-1.5 h-full bg-primary"></div>
+              <div class="flex items-start justify-between mb-6">
+                <div class="w-16 h-16 bg-stone-100 flex items-center justify-center rounded-sm">
+                  <span class="material-symbols-outlined text-3xl text-stone-400">person_search</span>
+                </div>
+                <span class="text-[10px] font-sans bg-secondary-container px-2 py-0.5 font-bold text-on-secondary-container uppercase" data-i18n="appraisal.candidate.status">Đang Thẩm định</span>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-primary mb-1">Nguyễn Văn A</h4>
+              <p class="text-xs font-sans text-stone-500 mb-4 tracking-tight" data-i18n="appraisal.candidate.position">Chức vụ: Phó Chủ tịch UBND Tỉnh X</p>
+              <div class="space-y-2 border-t border-stone-100 pt-4">
+                <div class="flex justify-between text-[11px]">
+                  <span class="text-stone-500" data-i18n="appraisal.candidate.id">Mã định danh:</span>
+                  <span class="font-bold">CC-992831-2024</span>
+                </div>
+                <div class="flex justify-between text-[11px]">
+                  <span class="text-stone-500" data-i18n="appraisal.candidate.proposed">Khen thưởng đề xuất:</span>
+                  <span class="font-bold text-secondary" data-i18n="appraisal.candidate.reward_val">Huân chương Lao động hạng Nhì</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Confidence Score -->
+            <div class="col-span-12 md:col-span-8 bg-surface-container-low p-6 flex flex-col md:flex-row items-center justify-between shadow-sm">
+              <div class="flex-1 w-full">
+                <h5 class="font-serif italic text-lg text-primary mb-1" data-i18n="appraisal.confidence.title">Phê duyệt hồ sơ tự động</h5>
+                <p class="text-xs font-sans text-stone-600 mb-4" data-i18n="appraisal.confidence.subtitle">Dựa trên 24,000 hồ sơ tiền lệ và Nghị định 91/2017/NĐ-CP</p>
+                <div class="w-full bg-stone-300 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-secondary h-full" style="width: 82.5%;"></div>
+                </div>
+                <div class="flex justify-between mt-2 font-sans text-[10px] font-bold">
+                  <span class="text-stone-500" data-i18n="appraisal.confidence.low_risk">RỦI RO THẤP</span>
+                  <span class="text-secondary">82.5% <span data-i18n="appraisal.confidence.match_standard">KHỚP TIÊU CHUẨN</span></span>
+                </div>
+              </div>
+              <div class="mt-6 md:mt-0 md:ml-12 md:pl-12 md:border-l border-stone-300/50">
+                <div class="text-center">
+                  <span class="material-symbols-outlined text-secondary text-4xl mb-2 fill-icon">verified_user</span>
+                  <p class="text-[10px] font-bold uppercase tracking-tighter" data-i18n="appraisal.confidence.recommend">Đề xuất: Thông qua</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Appraisal Table -->
+          <div class="bg-surface-container-lowest shadow-[0_10px_30px_rgba(138,27,27,0.06)] overflow-hidden">
+            <div class="border-t-[3px] border-primary px-8 py-4 bg-surface-container-highest/30 flex justify-between items-center">
+              <h5 class="font-serif font-bold text-primary flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">rule</span>
+                <span data-i18n="appraisal.table.title">BẢNG ĐỐI CHIẾU TIÊU CHUẨN PHÁP LÝ</span>
+              </h5>
+              <span class="text-[10px] font-sans font-medium text-stone-500 italic"><span data-i18n="appraisal.table.updated">Dữ liệu cập nhật:</span> 14:02, 25/10/2023</span>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant/20">
+                  <th class="px-8 py-5 text-[10px] font-bold font-sans text-primary uppercase tracking-widest w-1/4" data-i18n="appraisal.table.th_standard">Tiêu chuẩn theo Luật</th>
+                  <th class="px-8 py-5 text-[10px] font-bold font-sans text-primary uppercase tracking-widest w-1/3" data-i18n="appraisal.table.th_achievement">Thành tích thực tế</th>
+                  <th class="px-8 py-5 text-[10px] font-bold font-sans text-primary uppercase tracking-widest" data-i18n="appraisal.table.th_evaluation">Tỷ lệ đạt khớp</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-100">
+                <!-- Row 1 -->
+                <tr class="hover:bg-stone-50/50 transition-colors">
+                  <td class="px-8 py-6 align-top">
+                    <p class="font-sans font-semibold text-xs mb-1" data-i18n="appraisal.table.col1_title1">Thâm niên & Khen thưởng</p>
+                    <p class="text-[11px] text-stone-500 leading-relaxed italic" data-i18n="appraisal.table.col1_desc1">Điều 21: Phải có 05 năm liên tục đạt danh hiệu Chiến sĩ thi đua cơ sở.</p>
+                  </td>
+                  <td class="px-8 py-6 align-top">
+                    <div class="space-y-2">
+                      <div class="flex items-center gap-2 text-[11px]">
+                        <span class="material-symbols-outlined text-[14px] text-green-600">check_circle</span>
+                        <span data-i18n="appraisal.table.col2_val1_1">Giai đoạn 2019 - 2023: Đạt CSTĐ cơ sở hàng năm.</span>
+                      </div>
+                      <div class="flex items-center gap-2 text-[11px]">
+                        <span class="material-symbols-outlined text-[14px] text-green-600">check_circle</span>
+                        <span data-i18n="appraisal.table.col2_val1_2">Quyết định số 122/QĐ-UBND (2023).</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-8 py-6 align-top">
+                    <div class="flex flex-col items-start gap-3">
+                      <button class="bg-[#107c10] text-white px-3 py-1 text-[10px] font-bold rounded-sm uppercase tracking-tighter flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[14px] fill-icon">verified</span>
+                        <span data-i18n="appraisal.table.status_met">Đạt tiêu chuẩn</span>
+                      </button>
+                      <p class="text-[10px] text-stone-400 italic" data-i18n="appraisal.table.source">Nguồn kiểm chứng: Trục liên thông văn bản quốc gia.</p>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr class="bg-surface-container-low/20">
+                  <td class="px-8 py-6 align-top">
+                    <p class="font-sans font-semibold text-xs mb-1" data-i18n="appraisal.table.col1_title2">Sáng kiến / Đề tài</p>
+                    <p class="text-[11px] text-stone-500 leading-relaxed italic" data-i18n="appraisal.table.col1_desc2">Phải có ít nhất 01 sáng kiến cấp Tỉnh hoặc đề tài nghiên cứu khoa học được nghiệm thu.</p>
+                  </td>
+                  <td class="px-8 py-6 align-top">
+                    <div class="space-y-2">
+                      <div class="flex items-center gap-2 text-[11px] text-stone-800">
+                        <span class="material-symbols-outlined text-[14px] text-amber-600">report</span>
+                        <span data-i18n="appraisal.table.col2_val2_1">Sáng kiến: "Cải cách hành chính tại huyện Y" (2021).</span>
+                      </div>
+                      <p class="text-[10px] text-amber-700 ml-6 bg-amber-50 p-2 rounded-sm italic" data-i18n="appraisal.table.col2_val2_2">Hệ thống chưa tìm thấy quyết định công nhận cấp Tỉnh cho sáng kiến này.</p>
+                    </div>
+                  </td>
+                  <td class="px-8 py-6 align-top">
+                    <div class="flex flex-col items-start gap-3">
+                      <button class="bg-[#ffb900] text-[#4a3900] px-3 py-1 text-[10px] font-bold rounded-sm uppercase tracking-tighter flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[14px] fill-icon">warning</span>
+                        <span data-i18n="appraisal.table.status_query">Nghi vấn: Thiếu sáng kiến cấp Tỉnh</span>
+                      </button>
+                      <p class="text-[10px] text-primary underline cursor-pointer font-medium" data-i18n="appraisal.table.request_extra">Yêu cầu bổ sung hồ sơ chứng minh</p>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr class="hover:bg-stone-50/50 transition-colors">
+                  <td class="px-8 py-6 align-top">
+                    <p class="font-sans font-semibold text-xs mb-1" data-i18n="appraisal.table.col1_title3">Kỷ luật công vụ</p>
+                    <p class="text-[11px] text-stone-500 leading-relaxed italic" data-i18n="appraisal.table.col1_desc3">Trong thời gian xét khen thưởng không bị kỷ luật từ hình thức Khiển trách trở lên.</p>
+                  </td>
+                  <td class="px-8 py-6 align-top">
+                    <div class="flex items-center gap-2 text-[11px]">
+                      <span class="material-symbols-outlined text-[14px] text-green-600">check_circle</span>
+                      <span data-i18n="appraisal.table.col2_val3">Trích lục hồ sơ cán bộ: Không có dữ liệu vi phạm.</span>
+                    </div>
+                  </td>
+                  <td class="px-8 py-6 align-top">
+                    <div class="flex flex-col items-start gap-3">
+                      <button class="bg-[#107c10] text-white px-3 py-1 text-[10px] font-bold rounded-sm uppercase tracking-tighter" data-i18n="appraisal.table.status_standard_met">
+                        ĐẠT TIÊU CHUẨN
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Insights -->
+          <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-surface-variant/30 border-l-[4px] border-secondary p-4">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="material-symbols-outlined text-secondary text-sm">lightbulb</span>
+                <h6 class="text-[10px] font-bold uppercase tracking-widest text-secondary" data-i18n="appraisal.insights.precedent">Tiền lệ đối soát</h6>
+              </div>
+              <p class="text-xs font-sans leading-relaxed italic text-stone-600" data-i18n="appraisal.insights.desc">"Hồ sơ này có cấu trúc tương tự 15 hồ sơ tại Tỉnh Y đã được phê duyệt năm 2022. Tuy nhiên, lưu ý tính pháp lý của Sáng kiến số 21/SK."</p>
+            </div>
+            <div class="bg-primary/5 border-l-[4px] border-primary p-4">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="material-symbols-outlined text-primary text-sm">history_edu</span>
+                <h6 class="text-[10px] font-bold uppercase tracking-widest text-primary" data-i18n="appraisal.insights.related_doc">Văn bản liên quan</h6>
+              </div>
+              <ul class="text-[10px] font-sans space-y-1 text-stone-600">
+                <li class="hover:underline cursor-pointer">• Luật Thi đua, Khen thưởng số 06/2022/QH15</li>
+                <li class="hover:underline cursor-pointer">• Thông tư 01/2024/TT-BNV hướng dẫn...</li>
+              </ul>
+            </div>
+            <div class="bg-surface-container-low p-4 flex flex-col justify-center items-center text-center">
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400 mb-2" data-i18n="appraisal.insights.digital_signature">Chữ ký số Hội đồng</p>
+              <span class="material-symbols-outlined text-4xl text-stone-400 mb-1">verified</span>
+              <p class="text-[9px] font-serif italic text-stone-400" data-i18n="appraisal.insights.auth_system">Hệ thống xác thực 02:44:11 PM</p>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- ===================================== -->
+      <!-- PAGE: POLICY SIMULATION               -->
+      <!-- ===================================== -->
+      <div id="page-policy-simulation" class="hidden">
+        <main class="px-12 pb-12 pt-12 min-h-full">
+          <div class="grid grid-cols-12 gap-8">
+            <!-- Config Card -->
+            <div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+              <div class="bg-surface-container-lowest p-8 shadow-[0_10px_30px_rgba(138,27,27,0.06)] relative border-t-2 border-primary">
+                <div class="mb-8">
+                  <span class="text-[10px] font-sans font-bold text-secondary uppercase tracking-[0.2em] block mb-2" data-i18n="policy.config">Tham số cấu hình</span>
+                  <h3 class="font-headline text-2xl font-bold" data-i18n="policy.assumptions">Biến số giả định</h3>
+                </div>
+                <div class="space-y-8">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3" data-i18n="policy.base_salary">Mức lương cơ sở</label>
+                    <div class="relative group">
+                      <input id="sim-base-salary" class="w-full bg-surface-container-highest border-0 border-b-2 border-outline px-0 py-3 font-bold text-lg focus:ring-0 focus:border-secondary transition-colors duration-200 outline-none" type="text" value="2.340.000đ" />
+                      <span class="absolute right-0 top-3 material-symbols-outlined text-stone-400">payments</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3" data-i18n="policy.downsizing">Biên chế cắt giảm</label>
+                    <div class="relative group">
+                      <input id="sim-downsizing" class="w-full bg-surface-container-highest border-0 border-b-2 border-outline px-0 py-3 font-bold text-lg focus:ring-0 focus:border-secondary transition-colors duration-200 outline-none" type="text" value="5%" />
+                      <span class="absolute right-0 top-3 material-symbols-outlined text-stone-400">group_remove</span>
+                    </div>
+                  </div>
+                  <div class="pt-4">
+                    <button onclick="window.runPolicySimulation()" class="w-full bg-[#DC2626] text-white font-bold uppercase py-4 rounded-sm shadow-lg hover:shadow-xl transition-all transform active:scale-[0.98]" data-i18n="policy.run">
+                      Chạy Mô Phỏng
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AI Insight -->
+              <div class="bg-surface-variant/30 p-8 border-l-4 border-secondary relative overflow-hidden">
+                <div class="relative z-10">
+                  <div class="flex items-center gap-2 mb-4">
+                    <span class="material-symbols-outlined text-secondary fill-icon">auto_awesome</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-secondary" data-i18n="policy.analysis_title">Phân tích Trợ lý thông minh</span>
+                  </div>
+                  <p id="sim-ai-result-text" class="font-headline text-xl text-primary leading-snug italic">
+                    "Kết hợp mức lương cơ sở 2,34tr và cắt giảm 5% biên chế, ngân sách dự kiến sẽ tiết kiệm được 12,4 ngàn tỷ VNĐ trong chu kỳ 5 năm, bù đắp 85% chi phí tăng lương cơ học."
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Forecast Visualization -->
+            <div class="col-span-12 lg:col-span-8">
+              <div class="bg-surface-container-lowest p-8 shadow-[0_10px_30px_rgba(138,27,27,0.06)] border-t-2 border-secondary h-full flex flex-col">
+                <div class="flex justify-between items-start mb-12">
+                  <div>
+                    <span class="text-[10px] font-sans font-bold text-primary uppercase tracking-[0.2em] block mb-2" data-i18n="policy.forecast_title">Dự báo ngân sách</span>
+                    <h3 class="font-headline text-3xl font-bold" data-i18n="policy.forecast_subtitle">Quỹ lương dự kiến 5 năm tới</h3>
+                  </div>
+                  <div class="flex gap-4">
+                    <div class="flex items-center gap-2">
+                      <div class="w-3 h-3 bg-primary"></div>
+                      <span class="text-[10px] font-bold uppercase" data-i18n="policy.current">Hiện tại</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <div class="w-3 h-3 bg-secondary"></div>
+                      <span class="text-[10px] font-bold uppercase" data-i18n="policy.simulated">Mô phỏng</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bar Chart -->
+                <div class="flex-1 flex items-end justify-between gap-6 px-4">
+                  <div class="flex-1 flex flex-col items-center gap-3">
+                    <div class="w-full flex justify-center items-end gap-1 h-64">
+                      <div class="w-1/2 bg-surface-container-high h-[60%]"></div>
+                      <div class="w-1/2 bg-primary h-[70%]"></div>
+                    </div>
+                    <span class="text-xs font-bold text-stone-400">2024</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-3">
+                    <div class="w-full flex justify-center items-end gap-1 h-64">
+                      <div class="w-1/2 bg-surface-container-high h-[65%]"></div>
+                      <div class="w-1/2 bg-primary h-[72%]"></div>
+                    </div>
+                    <span class="text-xs font-bold text-stone-400">2025</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-3">
+                    <div class="w-full flex justify-center items-end gap-1 h-64">
+                      <div class="w-1/2 bg-surface-container-high h-[70%]"></div>
+                      <div class="w-1/2 bg-primary h-[75%]"></div>
+                    </div>
+                    <span class="text-xs font-bold text-stone-400">2026</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-3">
+                    <div class="w-full flex justify-center items-end gap-1 h-64">
+                      <div class="w-1/2 bg-surface-container-high h-[75%]"></div>
+                      <div class="w-1/2 bg-secondary h-[68%]"></div>
+                    </div>
+                    <span class="text-xs font-bold text-stone-400">2027</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-3">
+                    <div class="w-full flex justify-center items-end gap-1 h-64">
+                      <div class="w-1/2 bg-surface-container-high h-[80%]"></div>
+                      <div class="w-1/2 bg-secondary h-[65%]"></div>
+                    </div>
+                    <span class="text-xs font-bold text-stone-400">2028</span>
+                  </div>
+                </div>
+
+                <div class="mt-12 pt-8 border-t border-outline-variant/20 grid grid-cols-3 gap-8">
+                  <div>
+                    <p class="text-[10px] font-bold text-stone-500 uppercase tracking-widest mb-1" data-i18n="policy.total_prev">Tổng chi kỳ trước</p>
+                    <p class="text-2xl font-serif font-bold text-primary">2.140,5 Tỷ</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-bold text-stone-500 uppercase tracking-widest mb-1" data-i18n="policy.forecast_label">Dự báo (Mô phỏng)</p>
+                    <p class="text-2xl font-serif font-bold text-secondary">2.085,2 Tỷ</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-bold text-stone-500 uppercase tracking-widest mb-1" data-i18n="policy.net_diff">Chênh lệch ròng</p>
+                    <p class="text-2xl font-serif font-bold text-green-700">-2,58%</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div class="col-span-12">
+              <div class="bg-surface-container-low p-8 rounded-sm overflow-hidden shadow-sm">
+                <div class="flex justify-between items-end mb-6">
+                  <h4 class="font-headline text-2xl font-bold" data-i18n="policy.table_title">Bảng đối soát tác động chi tiết</h4>
+                  <button onclick="alert('Đang trích xuất báo cáo Nghị quyết định dạng PDF/Excel...');" class="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest hover:underline">
+                    <span class="material-symbols-outlined text-sm">download</span>
+                    <span data-i18n="policy.export_report">Xuất báo cáo Nghị quyết</span>
+                  </button>
+                </div>
+                <table class="w-full border-collapse">
+                  <thead>
+                    <tr class="text-left border-b border-secondary/30">
+                      <th class="py-4 font-sans text-xs font-bold text-primary uppercase tracking-widest" data-i18n="policy.th_dept">Phân nhóm đối tượng</th>
+                      <th class="py-4 font-sans text-xs font-bold text-primary uppercase tracking-widest" data-i18n="policy.th_count">Số lượng hiện tại</th>
+                      <th class="py-4 font-sans text-xs font-bold text-primary uppercase tracking-widest" data-i18n="policy.th_salary">Quỹ lương cơ bản</th>
+                      <th class="py-4 font-sans text-xs font-bold text-primary uppercase tracking-widest" data-i18n="policy.th_after">Sau tinh giản</th>
+                      <th class="py-4 font-sans text-xs font-bold text-primary uppercase tracking-widest" data-i18n="policy.th_change">Biến động (VNĐ)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-sm font-medium">
+                    <tr class="border-b border-outline-variant/10 hover:bg-white/50 transition-colors">
+                      <td class="py-4 font-bold">Công chức Hành chính Trung ương</td>
+                      <td class="py-4">24.500</td>
+                      <td class="py-4">580 tỷ</td>
+                      <td class="py-4">23.275</td>
+                      <td class="py-4 text-primary font-bold">+12,4 tỷ</td>
+                    </tr>
+                    <tr class="bg-white/30 border-b border-outline-variant/10 hover:bg-white/50 transition-colors">
+                      <td class="py-4 font-bold">Viên chức Giáo dục & Đào tạo</td>
+                      <td class="py-4">1.250.000</td>
+                      <td class="py-4">12.450 tỷ</td>
+                      <td class="py-4">1.187.500</td>
+                      <td class="py-4 text-secondary font-bold">-450,2 tỷ</td>
+                    </tr>
+                    <tr class="border-b border-outline-variant/10 hover:bg-white/50 transition-colors">
+                      <td class="py-4 font-bold">Cán bộ chuyên trách cấp xã</td>
+                      <td class="py-4">186.000</td>
+                      <td class="py-4">890 tỷ</td>
+                      <td class="py-4">176.700</td>
+                      <td class="py-4 text-secondary font-bold">-24,8 tỷ</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- ===================================== -->
+      <!-- PAGE: SEMANTIC SEARCH                 -->
+      <!-- ===================================== -->
+      <div id="page-semantic-search" class="hidden">
+        <main class="px-12 pb-12 pt-12 min-h-full bg-surface">
+          <section class="max-w-6xl mx-auto">
+            <!-- Search Bar -->
+            <div class="relative group mb-10">
+              <div class="absolute -inset-1 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+              <div class="relative flex items-center bg-surface-container-lowest shadow-[0_15px_40px_rgba(138,27,27,0.08)] rounded-sm p-1.5 border-b-2 border-outline-variant">
+                <div class="pl-6 pr-4 text-secondary">
+                  <span class="material-symbols-outlined text-3xl">manage_search</span>
+                </div>
+                <input class="w-full py-6 bg-transparent border-none focus:ring-0 text-xl font-body text-on-surface placeholder:text-stone-400 outline-none" placeholder="Nhập nội dung cần tra cứu..." data-i18n-placeholder="search.placeholder" type="text" value="Các quy định về phụ cấp thâm niên nhà giáo trước năm 2010" />
+                <button onclick="alert('Đã tra cứu ngữ nghĩa AI thành công!');" class="bg-primary text-on-primary px-8 py-3.5 mr-1.5 rounded-sm font-bold flex items-center gap-2 hover:opacity-95 transition-all whitespace-nowrap">
+                  <span class="material-symbols-outlined text-sm">search</span>
+                  <span data-i18n="search.button">TRA CỨU</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-8">
+              <!-- Result Content -->
+              <div class="col-span-12 lg:col-span-8 space-y-8">
+                <div class="bg-surface-container-lowest p-8 relative overflow-hidden shadow-sm">
+                  <div class="absolute top-0 left-0 w-1.5 h-full bg-secondary"></div>
+                  <div class="flex items-center gap-3 mb-6">
+                    <span class="material-symbols-outlined text-secondary fill-icon">auto_awesome</span>
+                    <h3 class="font-serif text-xl font-bold text-primary"><span data-i18n="search.ai_summary">Tóm lược AI:</span> Chế độ Thâm niên (Tiền 2010)</h3>
+                  </div>
+                  <div class="font-body text-on-surface text-lg leading-relaxed space-y-4">
+                    <p>Theo Nghị định số 61/2006/NĐ-CP và các văn bản hướng dẫn liên quan, phụ cấp thâm niên nhà giáo được xác định dựa trên thời gian giảng dạy trực tiếp trong ngành giáo dục.</p>
+                    <p>Giai đoạn trước 2010, mức phụ cấp được tính 1% cho mỗi năm làm việc sau khi đã đủ 5 năm công tác, áp dụng cho nhà giáo trong biên chế nhà nước tại các cơ sở giáo dục công lập.</p>
+                    <p>Quy định này đã tạm ngưng thực hiện trong một số giai đoạn cải cách tiền lương trước khi được tái khẳng định và điều chỉnh bởi các văn bản pháp quy sau năm 2011.</p>
+                  </div>
+                  <div class="mt-8 flex items-center gap-4">
+                    <a class="flex items-center gap-2 text-secondary font-bold hover:underline decoration-2 underline-offset-4" href="#">
+                      <span class="material-symbols-outlined text-sm">picture_as_pdf</span>
+                      Xem nguồn gốc: Trang 15, Hồ sơ Lưu trữ số 442/TTg
+                    </a>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div class="bg-surface-container-low p-6 rounded-sm">
+                    <h4 class="font-label text-[10px] uppercase tracking-widest text-primary mb-4" data-i18n="search.related_docs">Văn bản liên quan</h4>
+                    <ul class="space-y-3">
+                      <li class="text-sm font-medium hover:text-secondary cursor-pointer flex items-start gap-2">
+                        <span class="material-symbols-outlined text-xs mt-1">link</span>
+                        Thông tư 01/2007/TT-BGDĐT
+                      </li>
+                      <li class="text-sm font-medium hover:text-secondary cursor-pointer flex items-start gap-2">
+                        <span class="material-symbols-outlined text-xs mt-1">link</span>
+                        Luật Giáo dục 2005 (Điều 81)
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="bg-surface-container-low p-6 rounded-sm">
+                    <h4 class="font-label text-[10px] uppercase tracking-widest text-primary mb-4" data-i18n="search.subjects">Chủ thể tác động</h4>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="bg-white px-2 py-1 text-[10px] font-bold border border-outline-variant">NHÀ GIÁO CÔNG LẬP</span>
+                      <span class="bg-white px-2 py-1 text-[10px] font-bold border border-outline-variant">BIÊN CHẾ</span>
+                      <span class="bg-white px-2 py-1 text-[10px] font-bold border border-outline-variant">TRÊN 5 NĂM</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sidebar -->
+              <div class="col-span-12 lg:col-span-4 space-y-6">
+                <div class="bg-surface-container-low p-4 rounded-sm border-t-2 border-primary shadow-sm">
+                  <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-4">Trích lục PDF (Trang 15)</p>
+                  <div class="aspect-[3/4] bg-stone-200 flex items-center justify-center relative group cursor-zoom-in overflow-hidden">
+                    <img class="w-full h-full object-cover grayscale sepia-[0.3]" alt="Trích lục văn bản" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkVQLccg05Rz8ujP32DNm3N4Z9ouCwwndtGOumWAYOXzI4bbFk0EWX_TdazCS8FG3kL8v8V5_BWi-0ZsJX3W5l9C3H3_M0N3IoFfVm0o4RCZYT8zo_hwTYveuXLTCJMf5d128fEEWPYPfglsoS_AJvIJwQxcX02iJj6r_QrkzmyrZ_RsA0rKRqUH0WMqZTDaMGy2PVaBa5ytp23cUtwwxFhwEHNdqa3MRUEOPRTKWW0v_HkT2vc-PUnHfCKfF05VR8GU-tGwq1qAn-" />
+                    <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span class="material-symbols-outlined text-white text-4xl">zoom_in</span>
+                    </div>
+                  </div>
+                  <button onclick="alert('Đang tạo bản sao số hóa có xác thực mã QR bảo mật...');" class="w-full mt-4 border-2 border-secondary text-secondary py-3 font-bold text-xs uppercase hover:bg-secondary hover:text-white transition-all">
+                    Tải về bản sao công chứng
+                  </button>
+                </div>
+
+                <div class="bg-surface-container-highest p-6 relative opacity-70">
+                  <div class="flex items-start gap-3 mb-4">
+                    <span class="material-symbols-outlined text-primary">translate</span>
+                    <div>
+                      <h4 class="font-serif font-bold text-primary" data-i18n="search.historical_translate">Chuyển ngữ Lịch sử</h4>
+                      <p class="text-[10px] font-body mt-1" data-i18n="search.historical_desc">Dịch tự động các sắc lệnh Hán-Nôm hoặc Pháp văn sang Quốc ngữ hiện đại.</p>
+                    </div>
+                  </div>
+                  <button class="w-full py-3 bg-stone-300 text-stone-600 font-bold text-xs uppercase cursor-pointer hover:bg-stone-400 transition-colors" data-i18n="search.view_han_nom">
+                    Xem bản dịch Hán-Nôm
+                  </button>
+                  <div class="mt-2 flex items-center gap-1 justify-center">
+                    <span class="material-symbols-outlined text-[10px]">lock</span>
+                    <span class="text-[9px] font-bold uppercase tracking-tighter" data-i18n="search.access_required">Yêu cầu quyền truy cập cấp 4</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- ===================================== -->
+      <!-- PAGE: PROFILE                         -->
+      <!-- ===================================== -->
+      <div id="page-profile" class="hidden">
+        <main class="pt-12 pb-24 px-12 max-w-7xl mx-auto">
+          <!-- Header -->
+          <section class="relative bg-surface-container-lowest shadow-[0_10px_30px_rgba(138,27,27,0.06)] rounded-sm mb-12 border-t-2 border-[#8b1c1c]">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-8 p-8 md:p-10">
+              <div class="relative group">
+                <div class="w-32 h-32 md:w-40 md:h-40 rounded-sm overflow-hidden border-2 border-outline-variant/20 shadow-sm">
+                  <img class="w-full h-full object-cover" alt="Chân dung Công chức" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1tAT6X06gOgIbi1v03yRxukI6oM464zQ7FV1evRkTllVjAwIRyfVun6B_TVvvHw4EpGPcbt2BDCh032CyfVcYEiUKJbNdcgdQEojO4ywpzmQmlyyiZhuksN9iAAhvKOV3bhpOkOkOk9mFhbNSaIKYMtr22qWvYOmU2v_GeRLex4oBVvyYIwB9wS4YUupnfq2NdI9VRGFfrgocyRvtQY7aV3iUX0DNe3ElKg5Ck60fx71lYui30xRZ6rGpZT6MRWQQdQsSaiPpHsiM" />
+                </div>
+                <div class="absolute -bottom-2 -right-2 bg-secondary text-white p-1.5 rounded-sm shadow-md flex items-center gap-1 px-3">
+                  <span class="material-symbols-outlined text-sm fill-icon">verified</span>
+                  <span class="text-[10px] font-bold uppercase tracking-tighter" data-i18n="profile.verified">Đã xác thực</span>
+                </div>
+              </div>
+              <div class="flex-1 text-center md:text-left space-y-4">
+                <div>
+                  <h2 class="font-headline text-3xl md:text-4xl text-on-surface font-bold tracking-tight" data-i18n="profile.name">Nguyễn Thành Trung</h2>
+                  <p class="text-secondary font-medium mt-1" data-i18n="profile.position_val">Chuyên viên cao cấp - Vụ Tổ chức cán bộ</p>
+                  <p class="text-slate-500 text-sm italic mt-1"><span data-i18n="profile.id">Mã số</span>: BNV-2024-00129</p>
+                </div>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 pt-2">
+                  <button onclick="alert('Đang trích xuất hồ sơ điện tử định dạng PDF...');" class="bg-[#dc2626] text-white px-6 py-2.5 text-xs font-bold uppercase tracking-widest rounded-sm hover:brightness-110 active:scale-95 transition-all" data-i18n="profile.export_pdf">
+                    Xuất Hồ Sơ (PDF)
+                  </button>
+                  <button onclick="alert('Mở chế độ chỉnh sửa thông tin hồ sơ cán bộ...');" class="border border-secondary text-secondary px-6 py-2.5 text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-secondary/5 active:scale-95 transition-all" data-i18n="profile.edit">
+                    Chỉnh sửa
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            <!-- Details -->
+            <div class="lg:col-span-1 space-y-8">
+              <div class="bg-surface-container-lowest shadow-[0_10px_30px_rgba(138,27,27,0.06)] p-6 rounded-sm border-t-2 border-[#d4af37]">
+                <div class="flex items-center gap-2 mb-6 border-b border-[#dfbfbc]/30 pb-3">
+                  <span class="material-symbols-outlined text-[#8b1c1c]">badge</span>
+                  <h3 class="font-headline text-xl font-bold" data-i18n="profile.personal_info">Thông tin cá nhân</h3>
+                </div>
+                <ul class="space-y-4 text-sm">
+                  <li class="flex flex-col gap-1">
+                    <span class="text-slate-400 font-label text-[10px] uppercase tracking-widest" data-i18n="profile.dob">Ngày sinh</span>
+                    <span class="font-semibold text-on-surface" data-i18n="profile.dob_val">15/05/1985</span>
+                  </li>
+                  <li class="flex flex-col gap-1">
+                    <span class="text-slate-400 font-label text-[10px] uppercase tracking-widest" data-i18n="profile.hometown">Quê quán</span>
+                    <span class="font-semibold text-on-surface" data-i18n="profile.hometown_val">Nam Định, Việt Nam</span>
+                  </li>
+                  <li class="flex flex-col gap-1">
+                    <span class="text-slate-400 font-label text-[10px] uppercase tracking-widest" data-i18n="profile.ethnicity">Dân tộc</span>
+                    <span class="font-semibold text-on-surface" data-i18n="profile.ethnicity_val">Kinh</span>
+                  </li>
+                  <li class="flex flex-col gap-1">
+                    <span class="text-slate-400 font-label text-[10px] uppercase tracking-widest" data-i18n="profile.contact_address">Địa chỉ liên lạc</span>
+                    <span class="font-semibold text-on-surface" data-i18n="profile.address_val">123 Trần Hưng Đạo, Q. Hoàn Kiếm, Hà Nội</span>
+                  </li>
+                  <li class="flex flex-col gap-1">
+                    <span class="text-slate-400 font-label text-[10px] uppercase tracking-widest" data-i18n="profile.phone">Điện thoại</span>
+                    <span class="font-semibold text-on-surface">0987 *** 456</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- AI Competency -->
+              <div class="bg-surface-container-lowest shadow-[0_10px_30px_rgba(138,27,27,0.06)] p-6 rounded-sm border-t-2 border-secondary relative overflow-hidden">
+                <div class="flex items-center gap-2 mb-6 border-b border-[#dfbfbc]/30 pb-3">
+                  <span class="material-symbols-outlined text-[#8b1c1c]">psychology</span>
+                  <h3 class="font-headline text-xl font-bold" data-i18n="profile.digital_competency">Năng lực số & AI</h3>
+                </div>
+                <div class="space-y-6">
+                  <div>
+                    <div class="flex justify-between items-end mb-2">
+                      <span class="text-xs font-bold text-on-surface uppercase tracking-tighter" data-i18n="profile.genai_usage">Sử dụng công cụ AI (GenAI)</span>
+                      <span class="text-secondary font-headline font-bold">92%</span>
+                    </div>
+                    <div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-primary to-secondary w-[92%]"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between items-end mb-2">
+                      <span class="text-xs font-bold text-on-surface uppercase tracking-tighter" data-i18n="profile.data_management">Quản trị dữ liệu số</span>
+                      <span class="text-secondary font-headline font-bold">85%</span>
+                    </div>
+                    <div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-primary to-secondary w-[85%]"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between items-end mb-2">
+                      <span class="text-xs font-bold text-on-surface uppercase tracking-tighter" data-i18n="profile.cyber_security">An ninh mạng chính phủ</span>
+                      <span class="text-secondary font-headline font-bold">78%</span>
+                    </div>
+                    <div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-primary to-secondary w-[78%]"></div>
+                    </div>
+                  </div>
+                  <div class="p-3 bg-surface-container-low rounded-sm border-l-2 border-secondary">
+                    <p class="text-[11px] text-slate-600 leading-relaxed italic" data-i18n="profile.ai_insight">"Cán bộ có khả năng ứng dụng vượt trội các mô hình ngôn ngữ lớn vào soạn thảo văn bản quy phạm pháp luật."</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline & Awards -->
+            <div class="lg:col-span-2 space-y-8">
+              <div class="bg-surface-container-lowest shadow-[0_10px_30px_rgba(138,27,27,0.06)] p-8 rounded-sm">
+                <div class="flex items-center gap-2 mb-8 border-b border-[#dfbfbc]/30 pb-3">
+                  <span class="material-symbols-outlined text-[#8b1c1c]">work_history</span>
+                  <h3 class="font-headline text-2xl font-bold" data-i18n="profile.career_history">Lịch sử Công tác</h3>
+                </div>
+                <div class="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-outline-variant/50 before:to-transparent">
+                  <!-- Timeline Item 1 -->
+                  <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest shadow-sm z-10 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                      <span class="material-symbols-outlined text-sm text-[#8b1c1c]">stat_3</span>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-sm border-l-2 border-[#8b1c1c] bg-surface-container-low/50">
+                      <time class="font-headline font-bold text-[#8b1c1c]">2020 - <span data-i18n="profile.current">Hiện tại</span></time>
+                      <div class="text-sm font-bold text-on-surface mt-1" data-i18n="profile.career.title1">Chuyên viên cao cấp</div>
+                      <div class="text-xs text-slate-500" data-i18n="profile.career.dept1">Vụ Tổ chức cán bộ, Bộ Nội vụ</div>
+                      <p class="mt-2 text-xs leading-relaxed text-slate-600" data-i18n="profile.career.desc1">Chủ trì xây dựng đề án Chuyển đổi số trong quản lý công chức quy mô quốc gia.</p>
+                    </div>
+                  </div>
+
+                  <!-- Timeline Item 2 -->
+                  <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest shadow-sm z-10 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                      <span class="material-symbols-outlined text-sm text-[#8b1c1c]">stat_2</span>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-sm border-l-2 border-[#d4af37] bg-surface-container-low/50">
+                      <time class="font-headline font-bold text-[#8b1c1c]">2015 - 2020</time>
+                      <div class="text-sm font-bold text-on-surface mt-1" data-i18n="profile.career.title2">Chuyên viên chính</div>
+                      <div class="text-xs text-slate-500" data-i18n="profile.career.dept2">Sở Nội vụ TP. Hà Nội</div>
+                      <p class="mt-2 text-xs leading-relaxed text-slate-600" data-i18n="profile.career.desc2">Quản lý trực tiếp hệ thống hộ tịch và nhân sự cấp quận huyện.</p>
+                    </div>
+                  </div>
+
+                  <!-- Timeline Item 3 -->
+                  <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest shadow-sm z-10 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                      <span class="material-symbols-outlined text-sm text-[#8b1c1c]">stat_1</span>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-sm border-l-2 border-slate-300 bg-surface-container-low/50">
+                      <time class="font-headline font-bold text-[#8b1c1c]">2010 - 2015</time>
+                      <div class="text-sm font-bold text-on-surface mt-1" data-i18n="profile.career.title3">Chuyên viên</div>
+                      <div class="text-xs text-slate-500" data-i18n="profile.career.dept3">UBND Quận Ba Đình</div>
+                      <p class="mt-2 text-xs leading-relaxed text-slate-600" data-i18n="profile.career.desc3">Phụ trách công tác thi đua khen thưởng và cải cách thủ tục hành chính.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Awards -->
+              <div class="bg-surface-container-lowest shadow-[0_10px_30px_rgba(138,27,27,0.06)] p-8 rounded-sm">
+                <div class="flex items-center gap-2 mb-8 border-b border-[#dfbfbc]/30 pb-3">
+                  <span class="material-symbols-outlined text-[#8b1c1c]">military_tech</span>
+                  <h3 class="font-headline text-2xl font-bold" data-i18n="profile.awards">Khen thưởng & Danh hiệu</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="p-6 bg-surface border-l-4 border-secondary flex gap-4 items-start">
+                    <span class="material-symbols-outlined text-secondary text-3xl fill-icon">workspace_premium</span>
+                    <div>
+                      <h4 class="text-sm font-bold text-on-surface" data-i18n="profile.awards_list.title1">Huân chương Lao động Hạng Ba</h4>
+                      <p class="text-[11px] text-slate-500 mt-1" data-i18n="profile.awards_list.desc1">Năm 2023 - Đóng góp xuất sắc cho công cuộc Chuyển đổi số quốc gia.</p>
+                    </div>
+                  </div>
+                  <div class="p-6 bg-surface border-l-4 border-[#8b1c1c] flex gap-4 items-start">
+                    <span class="material-symbols-outlined text-[#8b1c1c] text-3xl fill-icon">star</span>
+                    <div>
+                      <h4 class="text-sm font-bold text-on-surface" data-i18n="profile.awards_list.title2">Chiến sĩ thi đua cấp Bộ</h4>
+                      <p class="text-[11px] text-slate-500 mt-1" data-i18n="profile.awards_list.desc2">Liên tiếp các năm 2021, 2022, 2023.</p>
+                    </div>
+                  </div>
+                  <div class="p-6 bg-surface border-l-4 border-slate-400 flex gap-4 items-start">
+                    <span class="material-symbols-outlined text-slate-400 text-3xl fill-icon">emoji_events</span>
+                    <div>
+                      <h4 class="text-sm font-bold text-on-surface" data-i18n="profile.awards_list.title3">Bằng khen của Thủ tướng Chính phủ</h4>
+                      <p class="text-[11px] text-slate-500 mt-1" data-i18n="profile.awards_list.desc3">Năm 2019 - Thành tích trong công tác cải cách hành chính.</p>
+                    </div>
+                  </div>
+                  <div class="p-6 bg-surface border-l-4 border-[#d4af37] flex gap-4 items-start">
+                    <span class="material-symbols-outlined text-[#d4af37] text-3xl fill-icon">award_star</span>
+                    <div>
+                      <h4 class="text-sm font-bold text-on-surface" data-i18n="profile.awards_list.title4">Gương mặt trẻ tiêu biểu Bộ Nội vụ</h4>
+                      <p class="text-[11px] text-slate-500 mt-1" data-i18n="profile.awards_list.desc4">Năm 2018 - Sáng kiến phần mềm quản lý cán bộ.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+
+    </div>
+
+    <!-- Global Floating AI Chat Widget -->
+    <div id="floating-assistant-bubble" class="hidden">
+      <!-- Mini Chat Box -->
+      <div id="floating-chat-window" class="hidden fixed bottom-24 right-8 z-[70] w-96 h-[500px] bg-white/95 backdrop-blur-xl border border-[#dfbfbc]/30 shadow-2xl overflow-hidden flex flex-col rounded-sm">
+        <div class="bg-primary text-white p-4 flex items-center justify-between shadow-md">
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-xs fill-icon">smart_toy</span>
+            </div>
+            <span class="font-serif font-bold text-sm tracking-tight" data-i18n="copilot.assistant_name">Trợ lý thông minh</span>
+          </div>
+          <button onclick="window.toggleAssistantChat()" class="w-6 h-6 flex items-center justify-center hover:bg-white/10 rounded-full transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-sm">close</span>
+          </button>
+        </div>
+
+        <div id="floating-chat-messages" class="flex-1 p-6 overflow-y-auto space-y-6 bg-stone-50/30">
+          <div class="flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-sm text-white">
+              <span class="material-symbols-outlined text-[10px] fill-icon">smart_toy</span>
+            </div>
+            <div class="bg-white p-4 rounded-sm shadow-sm text-xs text-slate-700 leading-relaxed max-w-[90%] border-l-4 border-secondary border-b border-outline-variant/10">
+              <p class="font-bold text-primary mb-1 uppercase tracking-widest text-[8px] opacity-60">AI Assistant</p>
+              Xin chào! Tôi là Trợ lý số Bộ Nội Vụ. Tôi có thể giúp gì cho đồng chí trong việc tra cứu văn bản và thẩm định hồ sơ hôm nay?
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 bg-white border-t border-[#dfbfbc]/10">
+          <div class="relative flex items-center gap-2">
+            <input id="floating-chat-input" type="text" placeholder="Nhập câu hỏi của bạn..." class="w-full bg-stone-50 border border-outline-variant/30 px-4 py-3 rounded-sm text-sm focus:ring-1 focus:ring-primary/20 outline-none transition-all placeholder:text-stone-300" />
+            <button onclick="window.sendFloatingChatMessage()" class="bg-primary text-white w-10 h-10 rounded-sm hover:scale-95 transition-transform flex items-center justify-center shadow-lg shadow-primary/20 cursor-pointer">
+              <span class="material-symbols-outlined text-sm">send</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trigger Bubble -->
+      <button id="floating-assistant-btn" onclick="window.toggleAssistantChat()" class="fixed bottom-8 right-8 z-[60] w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 bg-primary-container text-white hover:scale-110 cursor-pointer">
+        <span class="material-symbols-outlined text-2xl fill-icon">smart_toy</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
 </body>
 
 </html>
